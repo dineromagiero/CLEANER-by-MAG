@@ -5,22 +5,44 @@
 <h1 align="center">CLEANER by MAG</h1>
 
 <p align="center">
-  <img alt="Wersja" src="https://img.shields.io/badge/wersja-2.1.5-blue">
+  <img alt="Wersja" src="https://img.shields.io/badge/wersja-2.1.6-blue">
   <img alt="Platforma" src="https://img.shields.io/badge/platforma-Windows%2010%20%2F%2011-0078D6">
   <img alt="Technologia" src="https://img.shields.io/badge/aplikacja-Python%20%2B%20Qt%20%2B%20PowerShell-lightgrey">
 </p>
 
 **Aplikacja do głębokiego czyszczenia, naprawy, optymalizacji i zabezpieczania systemu Windows** — z przejrzystym oknem zamiast konsoli, temperaturami na żywo, podglądem tego, ile miejsca zwolni czyszczenie, odczytem zdrowia dysku, samoaktualizacją, raportami i historią podsumowań otwieranymi w programie, zgłaszaniem problemów prosto z aplikacji oraz opcjonalnymi skanerami antywirusowymi. Dostarczana jako jeden plik `.exe`.
 
-Za całe czyszczenie odpowiada ten sam sprawdzony silnik co w wersjach 1.x, 2.0 i 2.1.x, więc kroki i ich kolejność pozostają takie, jakie znasz (w 2.1.3 doszedł jeden nowy, tylko odczytowy krok: zdrowie dysku; wersje 2.1.4 i 2.1.5 nie zmieniają liczby kroków).
+Za całe czyszczenie odpowiada ten sam sprawdzony silnik co w wersjach 1.x, 2.0 i 2.1.x, więc kroki i ich kolejność pozostają takie, jakie znasz (w 2.1.3 doszedł jeden nowy, tylko odczytowy krok: zdrowie dysku; wersje 2.1.4, 2.1.5 i 2.1.6 nie zmieniają liczby kroków).
 
 <p align="center">
-  <img alt="Ekran startowy CLEANER by MAG z wyborem trybu" src="https://github.com/user-attachments/assets/9cdafa9c-92a8-4fe1-9b35-3bf0bb05430e" width="760" />
+  <img alt="Ekran startowy CLEANER by MAG z wyborem trybu" src="https://github.com/user-attachments/assets/0e1a1d40-05dc-461f-8b3f-9040ecf6884a" width="760" />
 <br>
   <em>Ekran startowy: wybór trybu czyszczenia (Windows 10).</em>
 </p>
 
-## Co nowego w wersji 2.1.5
+## Co nowego w wersji 2.1.6
+
+Wersja 2.1.6 to **prawdziwy postęp skanów** i seria poprawek w krokach, które do tej pory wyglądały na zawieszone albo pisały nieprawdę. Skan **Windows Defender** pokazuje czas, odczytane dane i **szacunek na podstawie poprzedniego skanu**, a pasek **kontroli SFC** pokazuje faktyczny procent, a program rozpoznaje **wynik SFC**. Dla **dysków HDD** krok rozpoznania typu dysku nie wygląda już na pominięty, a SMART nie pokazuje „zużycia SSD: 0%”. Silnik nadal ma **38 kroków** (tryb Szybki: 29).
+
+- **Skan Windows Defender z opisem postępu (krok 2)**: dawny pasek był symulowany (zakładał 10 minut i stał na 99%). Teraz co 5 sekund widać upłynięty czas oraz ilość danych odczytanych przez `MsMpEng.exe`. Gdy program zna czas poprzedniego skanu, dopisuje szacunek „X z ok. Y” i rysuje pasek procentowy (maksymalnie 99%). Bez historii pasek jest animowany, a opis wyjaśnia, że Defender nie podaje postępu i że następnym razem będzie szacunek. Czas udanego skanu (co najmniej 2 minuty) jest zapamiętywany w pliku `defender_scan_history.txt` w katalogu programu. Zachowanie skanu bez zmian: nadal jest to skan **szybki** Defendera.
+- **Prawdziwy postęp kontroli SFC (kroki 24 i 26)**: pasek pokazuje procent podawany przez `sfc.exe`, a nie wartość liczoną według zegara. SFC wypisuje postęp porcjami, więc pasek może skakać. Zanim SFC poda pierwszy procent, program co 5 sekund pokazuje „Kontrola plików systemowych (SFC) trwa mm:ss…”, a po 3 minutach bez postępu dopisuje wyjaśnienie, że po czyszczeniu po aktualizacjach to bywa długie i nie jest awarią. Po zakończeniu pasek dopełnia się do 100%.
+- **Faktyczny wynik SFC**: program nie pisze już zawsze „Pomyślnie zeskanowano!”. Rozpoznaje komunikat SFC (po angielsku i po polsku) i podaje jeden z wyników: brak uszkodzeń, uszkodzenia naprawione, uszkodzenia nienaprawione, SFC nie mógł wykonać kontroli albo wynik nierozpoznany. Podsumowanie na końcu („SFC wstępny” / „SFC końcowy”) bierze wartość z rzeczywistego wyniku.
+- **Dyski HDD (zgłoszenie VPR5PF)**: krok rozpoznania typu dysku kończy się komunikatem „Dysk HDD - hibernacja pozostawiona bez zmian…” zamiast pominięcia bez wyjaśnienia. SMART i „Diagnostyka zdrowia” nie pokazują dla HDD zużycia SSD (Windows zwraca tam `0`), tylko dane, które mają sens dla dysku talerzowego (sektory, temperatura, czas pracy, błędy).
+- **Licznik aktualizacji programów** pokazuje numer **bieżącego** programu (`1/5` w oknie programu, `01/05` w nakładce), a nie liczbę ukończonych (dawniej `0/5` przy pierwszym programie).
+- **Pomarańczowe komunikaty w nakładce**: informacja o 10-sekundowym odliczaniu przed zamknięciem przeglądarek i o ruchu myszy podczas czyszczenia dysku ma kolor numerków licznika (dawniej żółty).
+- **Poprawki błędów**:
+  - w oknie programu nie było widać opisu postępu skanu Defendera (trafiał do dziennika),
+  - pasek SFC kończył na 83%, a wcześniej stał na 0% i wyglądał jak zawieszony,
+  - „Zużycie nośnika: n/d” w diagnostyce zdrowia, choć krok SMART podał wynik,
+  - znane stany `Invalid property` (uszkodzone WMI Storage) i `Invalid namespace` (BitLocker w systemie bez BitLockera) nie są już raportowane w dzienniku jako `[!] BŁĄD`,
+  - w dzienniku, co minutę w trakcie SFC, pojawia się wiersz `[SFC]` ze stanem `sfc.exe` i `TiWorker.exe`.
+
+Pełna lista zmian: [wydanie 2.1.6 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.1.6).
+
+> **Znane ograniczenie:** audyt certyfikatów (krok 36) może w trybie Szybkim wskazać znane urzędy certyfikacji (np. DigiCert Global Root CA, Starfield, Baltimore CyberTrust Root, XBL Xbox Live) jako „niestandardowe certyfikaty główne”. To **fałszywy alarm**: Windows dodaje je na żądanie przez Windows Update, więc lista „domyślnych” jest zbyt wąska. Rozszerzenie listy jest planowane.
+
+<details>
+<summary>Co wprowadziła wersja 2.1.5 (kliknij, aby rozwinąć)</summary>
 
 Wersja 2.1.5 to **nowa strona „Narzędzia”** (dawne „Opcje dodatkowe”) z działami i przyciskami, **jedna temperatura przy zintegrowanej karcie graficznej** oraz poprawki okna **„Zgłoś problem”**: przeciąganie plików, wklejanie obrazów, niskie pole opisu i przycisk „Dodaj”, który wreszcie działa. Silnik nadal ma **38 kroków** (tryb Szybki: 29).
 
@@ -34,6 +56,8 @@ Wersja 2.1.5 to **nowa strona „Narzędzia”** (dawne „Opcje dodatkowe”) z
   - napisy w oknie „Zgłoś problem” wchodziły na siebie na niskim oknie.
 
 Pełna lista zmian: [wydanie 2.1.5 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.1.5).
+
+</details>
 
 <details>
 <summary>Co wprowadziła wersja 2.1.4 (kliknij, aby rozwinąć)</summary>
@@ -150,7 +174,7 @@ CLEANER by MAG przestał być skryptem `.bat` w oknie konsoli i stał się pełn
 
 ## Spis treści
 
-- [Co nowego w wersji 2.1.5](#co-nowego-w-wersji-215)
+- [Co nowego w wersji 2.1.6](#co-nowego-w-wersji-216)
 - [O programie](#o-programie)
 - [Funkcje](#funkcje)
 - [Wymagania](#wymagania)
@@ -182,7 +206,7 @@ CLEANER by MAG to darmowe narzędzie do porządkowania i optymalizacji Windowsa,
 - **Zajęte miejsce na dysku** — zestawienie największych folderów i plików z otwarciem lokalizacji w Eksploratorze (tylko odczyt)
 - **Zarządzanie autostartem** — włączanie i wyłączanie programów uruchamianych z Windows bez usuwania wpisów
 - **Dokładne „Zwolniono”** — karta „Zwolniono X GB” to suma rozmiaru faktycznie usuniętych plików, zapisywana także w historii
-- **Zdrowie dysku (SMART)** — odczyt stanu nośnika (zużycie SSD, sektory, temperatura, czas pracy, błędy) z ostrzeżeniami i radami; tylko odczyt
+- **Zdrowie dysku (SMART)** — odczyt stanu nośnika (zużycie SSD, sektory, temperatura, czas pracy, błędy) z ostrzeżeniami i radami; dla dysków HDD tylko dane, które mają dla nich sens; tylko odczyt
 - **Temperatury procesora i karty graficznej na żywo** w pasku bocznym, z osobnymi progami kolorów dla CPU i GPU oraz wyjaśnieniem, gdy odczyt jest niemożliwy; na procesorach AMD Ryzen bez ręcznej instalacji sterownika PawnIO, a przy zintegrowanej karcie graficznej — jako jedna temperatura „CPU i GPU”
 - **Statystyki temperatur z przebiegu** (średnia na karcie, najniższa, najwyższa i średnia w dymku) w podsumowaniu, historii i dzienniku
 - Uwagi przy krokach z ikoną dzwonka i dymkiem z opisem oraz powiązaniem z kartą uwag w podsumowaniu
@@ -192,7 +216,8 @@ CLEANER by MAG to darmowe narzędzie do porządkowania i optymalizacji Windowsa,
 - **Historia podsumowań** dostępna w programie (ostatnie 100 wpisów) — odporna na chwilowe blokady pliku, z **importem** z dziennika, paczki zgłoszenia lub pliku JSON oraz z **odtwarzaniem z dziennika**
 - Automatyczne sprawdzanie i pobieranie aktualizacji z GitHub Releases (trzy drogi sprawdzenia, prawdziwa przyczyna porażki, kontrola rozmiaru pobranego pliku), z samopodmianą pliku `.exe`; stała kopia programu i stały skrót w Menu Start
 - Tworzenie punktu przywracania systemu przed zmianami
-- Wbudowane skanowanie Windows Defender i AdwCleaner
+- Wbudowane skanowanie Windows Defender (z czasem, ilością odczytanych danych i szacunkiem na podstawie poprzedniego skanu) i AdwCleaner
+- **Kontrola plików systemowych (SFC) z prawdziwym paskiem postępu** i rozpoznawaniem wyniku (brak uszkodzeń / naprawiono / nie udało się naprawić)
 - Opcjonalne skanery na żądanie: **Malwarebytes** i **KVRT** (Kaspersky Virus Removal Tool) — pobierane, uruchamiane i sprzątane automatycznie
 - Aktualizacja zainstalowanych programów przez **winget** (Menedżer pakietów Windows) **z wyborem, co zaktualizować**, z automatyczną instalacją winget, jeśli go brakuje, z obsługą programów przenośnych i z powodem pominięcia przy każdym programie, którego nie udało się zaktualizować
 - Utwardzanie bezpieczeństwa: reguły ASR, ochrona LSA, zabezpieczenie SMB, blokada autoodtwarzania i makr Office, przywrócenie UAC, audyt persystencji i diagnostyka zdrowia systemu
@@ -225,7 +250,7 @@ CLEANER by MAG to darmowe narzędzie do porządkowania i optymalizacji Windowsa,
 ## Jak wygląda praca z programem
 
 1. **Wybierz tryb** na ekranie startowym (karty: Pełny, Szybki, Własny, Narzędzia). Karty Pełny i Szybki pokazują na dole datę ostatniego dokończonego przebiegu danego trybu. Przed startem program przypomina, że zostaną zamknięte przeglądarki, a folder `Windows.old` (jeśli istnieje) zostanie trwale usunięty. W pytaniu „Rozpocząć tryb …?” przycisk **„Podgląd”** pokazuje, ile miejsca zwolniłoby czyszczenie — po jego zamknięciu wraca to samo pytanie.
-2. **Obserwuj postęp** na stronie „Postęp”: pierścień pokazuje ogólny postęp, lista pokazuje wszystkie etapy i ich stany, a licznik — „Krok k z N”. Możesz przerwać operację przyciskiem „Przerwij”, ale przerwanie w trakcie pracy może zostawić część ustawień w stanie pośrednim (np. usługi Windows Update), więc zalecane jest dokończenie. Widżet temperatur w pasku bocznym działa przez cały czas.
+2. **Obserwuj postęp** na stronie „Postęp”: pierścień pokazuje ogólny postęp, lista pokazuje wszystkie etapy i ich stany, a licznik — „Krok k z N”. Przy długich krokach (skan Windows Defender, kontrola SFC) pod tytułem kroku widać krótki opis tego, co się dzieje. Możesz przerwać operację przyciskiem „Przerwij”, ale przerwanie w trakcie pracy może zostawić część ustawień w stanie pośrednim (np. usługi Windows Update), więc zalecane jest dokończenie. Widżet temperatur w pasku bocznym działa przez cały czas.
 3. **Przeczytaj wynik**: ekran „Wszystko gotowe” lub „Zakończono z uwagami” pokazuje wykonane i pominięte operacje, elementy wymagające restartu, błędy, czas, kartę temperatur oraz kartę „Zwolniono”. Kafelki liczników (Wykonane / Pominięte / Do restartu / Błędy) są przyciskami: kliknięcie zostawia na liście i w panelu uwag tylko operacje danej kategorii (można zaznaczyć kilka, ponowne kliknięcie odznacza). Panel „Uwagi i podpowiedzi” tłumaczy, co oznacza każdy problem i co z nim zrobić — najechanie na operację z dzwonkiem przewija go do właściwej uwagi. Każde podsumowanie trafia też do strony „Historia”.
 4. **Zrestartuj komputer** przyciskiem na ekranie podsumowania, jeśli program to zaleca (czyszczenie zmieniło system albo Windows czeka na restart).
 
@@ -259,7 +284,7 @@ Temperatur nie trzeba wybierać — pokazuje je widżet w pasku bocznym, a staty
 Poniższe pozycje odpowiadają krokom pokazywanym na liście postępu — część z nich wykonuje po kilka powiązanych czynności naraz.
 
 1. Punkt przywracania systemu i ograniczenie miejsca na kopie w tle (VSS)
-2. Skan Windows Defender
+2. Skan Windows Defender (szybki skan, z opisem postępu i szacunkiem czasu)
 3. Skan AdwCleaner i reset ustawień proxy
 4. Harmonogramy zadań, zadania w tle, priorytety procesora i zarządzanie pamięcią
 5. Rozpoznanie typu dysku (HDD/SSD)
@@ -299,9 +324,17 @@ Poniższe pozycje odpowiadają krokom pokazywanym na liście postępu — częś
 
 W oknie programu temperatury nie mają osobnego kroku: statystyki z całego przebiegu (najniższa, najwyższa, średnia) zbiera widżet i trafiają one na ekran podsumowania i do raportu. Dodatkowy, końcowy odczyt temperatur wykonuje tylko silnik uruchamiany z konsoli (bez okna programu).
 
-**Krok 12 (zdrowie dysku)** sprawdza dysk systemowy: zużycie SSD, rezerwę, realokowane i oczekujące sektory, temperaturę, czas pracy i błędy nośnika. Gdy wszystko jest w porządku, w „Uwagach i podpowiedziach” pojawia się zielona karta „Dysk jest w dobrym stanie” z odczytanymi wartościami (w tym z godzinami pracy dysku NVMe). Gdy coś budzi niepokój (m.in. zużycie SSD od 80%, realokowane lub oczekujące sektory, stan „Warning” / „Unhealthy” według Windows, przewidywana awaria), dostajesz osobną uwagę z radą o kopii ważnych plików. Jeśli odczyt się nie uda (np. maszyna wirtualna, kontroler RAID, część dysków USB), pojawia się informacyjna uwaga, która nie psuje wyniku.
+**Krok 2 (skan Windows Defender)** to skan **szybki** (`MpCmdRun -Scan -ScanType 1`). Defender nie udostępnia procentowego postępu skanu, więc program pokazuje to, co da się zmierzyć: upłynięty czas i ilość danych odczytanych przez `MsMpEng.exe`. Gdy zna czas poprzedniego skanu, dopisuje szacunek „X z ok. Y” i rysuje pasek (maksymalnie 99%), a po przekroczeniu poprzedniego czasu pisze wprost, że skan trwa dłużej niż poprzednio. Czas udanego skanu trwającego co najmniej 2 minuty jest zapamiętywany w pliku `defender_scan_history.txt` w katalogu programu (wartości spoza zakresu 2 minuty – 48 godzin są ignorowane).
+
+**Krok 5 (rozpoznanie typu dysku)**: na dysku HDD krok kończy się wynikiem „Dysk HDD - hibernacja pozostawiona bez zmian, bo wyłączamy ją tylko na SSD” (to wynik pozytywny, nie pominięcie). Gdy typu nie da się ustalić, program zakłada SSD, wyłącza hibernację i mówi o tym wprost.
+
+**Krok 12 (zdrowie dysku)** sprawdza dysk systemowy: zużycie SSD, rezerwę, realokowane i oczekujące sektory, temperaturę, czas pracy i błędy nośnika. Gdy wszystko jest w porządku, w „Uwagach i podpowiedziach” pojawia się zielona karta „Dysk jest w dobrym stanie” z odczytanymi wartościami (w tym z godzinami pracy dysku NVMe). Gdy coś budzi niepokój (m.in. zużycie SSD od 80%, realokowane lub oczekujące sektory, stan „Warning” / „Unhealthy” według Windows, przewidywana awaria), dostajesz osobną uwagę z radą o kopii ważnych plików. Jeśli odczyt się nie uda (np. maszyna wirtualna, kontroler RAID, część dysków USB), pojawia się informacyjna uwaga, która nie psuje wyniku. **Dla dysków HDD** zużycie nośnika jest pomijane (Windows zwraca tam `0`, co nie ma sensu dla dysku talerzowego): zostają sektory, temperatura, czas pracy i błędy, a w „Diagnostyce zdrowia” pole „Zużycie nośnika” pokazuje „nie dotyczy (dysk HDD)”. Gdy odczyt przez Windows Storage zawodzi, a krok SMART podał zużycie, diagnostyka zdrowia (krok 37) korzysta z tego wyniku zamiast pokazywać „n/d”.
+
+**Kroki 24 i 26 (kontrola SFC)**: pasek pokazuje faktyczny procent podawany przez `sfc.exe`. SFC wypisuje postęp porcjami, więc pasek może skakać — to cecha narzędzia. Dopóki SFC nie poda pierwszego procentu, program co 5 sekund pokazuje „Kontrola plików systemowych (SFC) trwa mm:ss…”, a po 3 minutach bez postępu wyjaśnia, że po czyszczeniu po aktualizacjach to bywa długie i nie jest awarią (SFC czeka wtedy na `TiWorker.exe`). Po zakończeniu program rozpoznaje wynik i podaje jeden z komunikatów: „Nie znaleziono uszkodzonych plików systemowych”, „Znaleziono uszkodzone pliki systemowe i naprawiono je”, „SFC znalazł uszkodzone pliki systemowe, których nie udało się naprawić” (w kroku 26 jako błąd z uwagą o lokalizacji `CBS.log`; w kroku 24 jako ostrzeżenie, bo DISM w kroku 25 może to naprawić) albo „SFC nie mógł wykonać kontroli”. Co minutę do dziennika trafia wiersz `[SFC]` ze stanem `sfc.exe` i `TiWorker.exe`.
 
 **Krok 27 (porządki w składnikach systemu)**: przed uruchomieniem DISM silnik sprawdza, czy system czeka na restart (plik `WinSxS\pending.xml` albo klucz `RebootPending`). Jeśli tak, krok kończy się od razu wynikiem „Do restartu” (zamiast czekać do 10 minut na DISM), a program proponuje restart komputera.
+
+**Krok 36 (audyt)**: w trybie Szybkim audyt certyfikatów może wskazać znane, legalne urzędy certyfikacji (np. DigiCert Global Root CA, Starfield, Baltimore CyberTrust Root, XBL Xbox Live) jako „niestandardowe certyfikaty główne”. To fałszywy alarm — Windows dodaje je na żądanie przez Windows Update.
 
 </details>
 
@@ -373,7 +406,7 @@ Te trzy pozycje działają w oknie programu, bez udziału silnika czyszczenia. N
 ### Skany i aktualizacja programów
 
 - **Skan antywirusowy – Malwarebytes** (obsługa ręczna) — pobiera instalator, instaluje program i otwiera go do ręcznego skanu, a po zamknięciu okna automatycznie go odinstalowuje. Jeśli Malwarebytes był już zainstalowany, program po prostu go otwiera (niczego nie pobiera ani nie usuwa). Gdy proces po zamknięciu okna nadal wisi w tle, możesz użyć przycisku **„Wymuś zamknięcie”** (program próbuje kolejno kilku metod, w tym zamknięcia przez ikonę w zasobniku) albo skorzystać z instrukcji „Jak zamknąć ręcznie”.
-- **Aktualizacja programów przez winget** — sprawdza, czy Menedżer pakietów Windows (winget) jest dostępny; jeśli go brakuje (np. na edycjach LTSC), oferuje instalację nieoficjalnym sposobem — pobranie najnowszego wydania bezpośrednio z repozytorium `microsoft/winget-cli` na GitHubie. Następnie wyszukuje dostępne aktualizacje i **pokazuje je na liście do wyboru** (nazwa, ID pakietu, wersja zainstalowana → dostępna; domyślnie wszystkie zaznaczone, z przyciskami „Zaznacz wszystko” i „Odznacz wszystko”). Dopiero po kliknięciu **„Aktualizuj zaznaczone”** program aktualizuje wybrane programy po kolei, każdy osobno, a „Pomiń aktualizację” kończy krok bez ruszania czegokolwiek. Postęp pokazuje „k z N” i nazwę bieżącego programu, a na końcu jest podsumowanie (zaktualizowano / nie udało się / nie wybrano). Każdy program ma własny kafelek (w kolejce → pobieranie → instalowanie → gotowe) z wersją obecną i dostępną oraz paskiem pobierania, w którym procent jest odczytywany z usługi Delivery Optimization (a gdy jest niedostępna — z rozmiaru pobieranego pliku).
+- **Aktualizacja programów przez winget** — sprawdza, czy Menedżer pakietów Windows (winget) jest dostępny; jeśli go brakuje (np. na edycjach LTSC), oferuje instalację nieoficjalnym sposobem — pobranie najnowszego wydania bezpośrednio z repozytorium `microsoft/winget-cli` na GitHubie. Następnie wyszukuje dostępne aktualizacje i **pokazuje je na liście do wyboru** (nazwa, ID pakietu, wersja zainstalowana → dostępna; domyślnie wszystkie zaznaczone, z przyciskami „Zaznacz wszystko” i „Odznacz wszystko”). Dopiero po kliknięciu **„Aktualizuj zaznaczone”** program aktualizuje wybrane programy po kolei, każdy osobno, a „Pomiń aktualizację” kończy krok bez ruszania czegokolwiek. Postęp pokazuje numer bieżącego programu i nazwę („k z N”, od 1; w oknie programu np. `1/5`, w nakładce `01/05`), a na końcu jest podsumowanie (zaktualizowano / nie udało się / nie wybrano; „zaktualizowano 0 z 5” oznacza liczbę ukończonych aktualizacji). Każdy program ma własny kafelek (w kolejce → pobieranie → instalowanie → gotowe) z wersją obecną i dostępną oraz paskiem pobierania, w którym procent jest odczytywany z usługi Delivery Optimization (a gdy jest niedostępna — z rozmiaru pobieranego pliku).
   - Jeśli program nie zostanie zaktualizowany, kafelek wyjaśnia dlaczego (np. program jest uruchomiony, brak pasującej aktualizacji, wymagana ręczna reinstalacja albo błąd pobierania).
   - **Programy przenośne** (np. yt-dlp, FFmpeg) zmienione poza wingetem — np. przez własną samoaktualizację — są aktualizowane po jednorazowej ponownej próbie w trybie wymuszonym; skrót instalatora jest nadal weryfikowany. Jeśli i to się nie uda, program podpowiada zamknięcie aplikacji lub ponowną instalację.
   - **Microsoft Edge WebView2 Runtime**: gdy instalator zakończy się błędem z zakresu `0x80040700`–`0x800407FF`, program czeka 20 s i ponawia próbę raz. Komunikat podaje właściwą nazwę pakietu i kod instalatora oraz radzi restart komputera.
@@ -391,11 +424,11 @@ Te trzy pozycje działają w oknie programu, bez udziału silnika czyszczenia. N
 - Na końcu raportu dołączany jest raport wydajności energetycznej Windows (`powercfg /energy`), generowany dopiero po zakończeniu pracy i przywróceniu oryginalnych ustawień uśpienia/wygaszania ekranu, dzięki czemu odzwierciedla rzeczywisty stan systemu. Gdy polecenie nie utworzy pliku, program ponawia próbę w kolejnych folderach, a jeśli i to się nie uda, dodaje do raportu sekcję zastępczą „Zasilanie” z komunikatami i podstawowymi danymi o planie zasilania. Na laptopach dołączane są też raport kondycji baterii i raport uśpienia.
 - Skrót **„Raporty”** w Menu Start prowadzi bezpośrednio do folderu z raportami.
 - Silnik nadal generuje historię ostatnich 20 sesji (ile miejsca zwalniano i ile trwało czyszczenie) na podstawie zapisanych raportów.
-- **Dziennik** (`.devlog.txt`) otwierasz w programie przyciskiem „Dziennik” w „O programie”. Jest zapisywany podczas czyszczenia, a jego rozmiar jest ograniczony do 1 MB (najstarsze wpisy są przycinane). Zawiera m.in. wpisy silnika, sekcję „Sprawdzanie wersji (GitHub)” i — od wersji 2.1.4 — każdą linię konsoli silnika (`[KONSOLA]`, razem z komunikatami cmd.exe). Gdy silnik skończy pracę nieoczekiwanie, na końcu dziennika jest kod wyjścia i ostatnie 30 linii konsoli (`[KONSOLA-KONIEC]`), więc przyczynę widać także w paczce zgłoszenia. Nagłówek dziennika podaje wersję i dokładną kompilację programu.
+- **Dziennik** (`.devlog.txt`) otwierasz w programie przyciskiem „Dziennik” w „O programie”. Jest zapisywany podczas czyszczenia, a jego rozmiar jest ograniczony do 1 MB (najstarsze wpisy są przycinane). Zawiera m.in. wpisy silnika, sekcję „Sprawdzanie wersji (GitHub)”, każdą linię konsoli silnika (`[KONSOLA]`, razem z komunikatami cmd.exe) oraz diagnostykę kontroli SFC (`[SFC]`, wiersz co minutę) i skanu Defendera (`[DefenderScan]`). Gdy silnik skończy pracę nieoczekiwanie, na końcu dziennika jest kod wyjścia i ostatnie 30 linii konsoli (`[KONSOLA-KONIEC]`), więc przyczynę widać także w paczce zgłoszenia. Znane, nieszkodliwe stany (np. `Invalid property` przy uszkodzonym WMI Storage albo `Invalid namespace` przy BitLockerze w systemie bez BitLockera) są zapisywane jako zwykła informacja, a nie jako `[!] BŁĄD`. Nagłówek dziennika podaje wersję i dokładną kompilację programu.
 
 ### Karta „Zwolniono”
 
-Po przebiegu w trybie Pełnym, Szybkim lub Własnym podsumowanie pokazuje kartę **„Zwolniono X GB”** obok karty „Temperatury” (pod kafelkiem „Błędy”). Od wersji 2.1.4 to **suma rozmiaru faktycznie usuniętych plików**: silnik mierzy rozmiar bezpośrednio przed i po każdym usunięciu i sumuje to, co zniknęło, więc pliki zablokowane i nieusunięte się nie liczą. Dla Oczyszczania dysku (`cleanmgr`) i DISM `/StartComponentCleanup`, których celów nie widać, liczony jest przyrost wolnego miejsca w trakcie tej jednej operacji (od 20 MB). Nie liczą się pliki własne programu (AdwCleaner, KVRT, Malwarebytes, LibreHardwareMonitor, raporty) ani końcowe sprzątanie Temp.
+Po przebiegu w trybie Pełnym, Szybkim lub Własnym podsumowanie pokazuje kartę **„Zwolniono X GB”** obok karty „Temperatury” (pod kafelkiem „Błędy”). To **suma rozmiaru faktycznie usuniętych plików**: silnik mierzy rozmiar bezpośrednio przed i po każdym usunięciu i sumuje to, co zniknęło, więc pliki zablokowane i nieusunięte się nie liczą. Dla Oczyszczania dysku (`cleanmgr`) i DISM `/StartComponentCleanup`, których celów nie widać, liczony jest przyrost wolnego miejsca w trakcie tej jednej operacji (od 20 MB). Nie liczą się pliki własne programu (AdwCleaner, KVRT, Malwarebytes, LibreHardwareMonitor, raporty) ani końcowe sprzątanie Temp.
 
 - **Szczegóły w Dzienniku**: `[ZWOLNIONO-POZ]` (co ile dało, od 1 MB), `[ZWOLNIONO]` (suma) i `[ZWOLNIONO-NETTO]` (dawna różnica wolnego miejsca).
 - **To rozmiar logiczny plików**, nie „rozmiar na dysku”, więc realnie zwolnione miejsce bywa większe. Suma nie jest zmianą zajętości dysku: może pokazać np. 1 GB, gdy wolne miejsce w tym samym czasie spadło, bo Windows tworzy w trakcie przebiegu punkt przywracania i inne dane.
@@ -458,6 +491,7 @@ Pełne odinstalowanie usuwa też wpisy w Harmonogramie zadań i w rejestrze doda
 - Przed pierwszą pełną optymalizacją tworzony jest **punkt przywracania systemu**, a stan kluczowych ustawień jest zapisywany do ewentualnego przywrócenia na stronie „Przywracanie”.
 - Tryby Pełny i Szybki **zamykają otwarte okna przeglądarki** oraz **trwale usuwają folder `Windows.old`**, jeśli istnieje — program informuje o tym przed rozpoczęciem.
 - Odczyt zdrowia dysku (SMART), podgląd przed czyszczeniem i zajęte miejsce są **tylko do odczytu** — niczego nie usuwają ani nie zmieniają w systemie. Zarządzanie autostartem wyłącza programy bez kasowania ich wpisów, więc każdą zmianę można cofnąć. Progi ostrzeżeń SMART są ustawione „na wyczucie” i mogą być jeszcze korygowane na podstawie zgłoszeń.
+- Skan Windows Defender (krok 2) jest skanem **szybkim**, a Defender nie podaje procentowego postępu — pasek i szacunek czasu opierają się na poprzednim skanie, więc pierwszy skan nie ma szacunku. Kontrola SFC po czyszczeniu po aktualizacjach potrafi trwać długo, bo czeka na usługę serwisowania Windows (`TiWorker.exe`); to nie jest awaria.
 - Po zakończeniu wszystkich kroków program uruchamia krótką (ok. 10 sekund) diagnostykę wydajności energetycznej Windows (`powercfg /energy`) na potrzeby raportu końcowego — to nieszkodliwy, wyłącznie odczytowy pomiar.
 - Odczyt temperatur korzysta z biblioteki LibreHardwareMonitor pobieranej jednorazowo z internetu; jeśli Windows Defender ją zablokuje, widżet podaje przyczynę zamiast pustego pola.
 - Na procesorach AMD Ryzen program może na czas swojego działania zainstalować sterownik **PawnIO** (oficjalny instalator, weryfikacja SHA256) i usunąć go po zamknięciu. Jeśli sterownik był już w systemie, program go nie zmienia. Możesz to wyłączyć plikiem `Tools\PawnIO\disabled.txt`.
@@ -476,4 +510,4 @@ Projekt udostępniony na licencji MIT. Możesz swobodnie używać, modyfikować 
 
 ## Autor
 
-Autor: **MAG** | Wersja: **2.1.5** (09/11/2026)
+Autor: **MAG** | Wersja: **2.1.6** (16/11/2026)
