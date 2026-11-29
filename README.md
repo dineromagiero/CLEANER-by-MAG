@@ -5,22 +5,48 @@
 <h1 align="center">CLEANER by MAG</h1>
 
 <p align="center">
-  <img alt="Wersja" src="https://img.shields.io/badge/wersja-2.1.6-blue">
+  <img alt="Wersja" src="https://img.shields.io/badge/wersja-2.1.7-blue">
   <img alt="Platforma" src="https://img.shields.io/badge/platforma-Windows%2010%20%2F%2011-0078D6">
   <img alt="Technologia" src="https://img.shields.io/badge/aplikacja-Python%20%2B%20Qt%20%2B%20PowerShell-lightgrey">
 </p>
 
 **Aplikacja do głębokiego czyszczenia, naprawy, optymalizacji i zabezpieczania systemu Windows** — z przejrzystym oknem zamiast konsoli, temperaturami na żywo, podglądem tego, ile miejsca zwolni czyszczenie, odczytem zdrowia dysku, samoaktualizacją, raportami i historią podsumowań otwieranymi w programie, zgłaszaniem problemów prosto z aplikacji oraz opcjonalnymi skanerami antywirusowymi. Dostarczana jako jeden plik `.exe`.
 
-Za całe czyszczenie odpowiada ten sam sprawdzony silnik co w wersjach 1.x, 2.0 i 2.1.x, więc kroki i ich kolejność pozostają takie, jakie znasz (w 2.1.3 doszedł jeden nowy, tylko odczytowy krok: zdrowie dysku; wersje 2.1.4, 2.1.5 i 2.1.6 nie zmieniają liczby kroków).
+Za całe czyszczenie odpowiada ten sam sprawdzony silnik co w wersjach 1.x, 2.0 i 2.1.x, więc kroki i ich kolejność pozostają takie, jakie znasz (w 2.1.3 doszedł jeden nowy, tylko odczytowy krok: zdrowie dysku; wersje 2.1.4, 2.1.5, 2.1.6 i 2.1.7 nie zmieniają liczby kroków).
 
 <p align="center">
-  <img alt="Ekran startowy CLEANER by MAG z wyborem trybu" src="https://github.com/user-attachments/assets/0e1a1d40-05dc-461f-8b3f-9040ecf6884a" width="760" />
+  <img alt="Ekran startowy CLEANER by MAG z wyborem trybu" src="https://github.com/user-attachments/assets/6458a4d6-8dba-4d03-89f4-89920e765559" width="760" />
 <br>
   <em>Ekran startowy: wybór trybu czyszczenia (Windows 10).</em>
 </p>
 
-## Co nowego w wersji 2.1.6
+## Co nowego w wersji 2.1.7
+
+Wersja 2.1.7 to **poprawki widżetu temperatury** i **uczciwsze raportowanie wyniku** w dwóch krokach, które do tej pory potrafiły pisać sukces bez sprawdzenia. Widżet pokazuje **jedną temperaturę „CPU i GPU”** także tam, gdzie biblioteka czujników nie widzi zintegrowanej grafiki Intel (np. UHD 620 w Core i5-8250U), a odczyt karty **NVIDIA** w laptopach z przełączaniem grafiki jest pewniejszy i podaje przyczynę, gdy się nie uda. **Tryb zasilania** (krok 6) i **Naprawa WMI** (krok 38) sprawdzają, czy zmiana naprawdę się udała. Audyt nie zgłasza już fałszywie **„konta bez wymaganego hasła”**, a dziennik nie gubi poleceń silnika przez kolizję zapisu i nie puchnie od pasków postępu DISM. Silnik nadal ma **38 kroków** (tryb Szybki: 29).
+
+- **Jedna temperatura przy zintegrowanej grafice, także gdy biblioteka jej nie widzi**: program czyta nazwy kart graficznych z systemu (`Win32_VideoController`) i rozpoznaje zintegrowaną grafikę (Intel HD / UHD / Iris / Iris Xe / Arc w procesorach, AMD „Radeon(TM) Graphics”, Vega, 780M). Widżet w pasku bocznym, podsumowanie, Historia i Dziennik pokazują wtedy jedną wartość **„CPU i GPU”** z podpisem „Zintegrowana karta graficzna”, zamiast pustego „GPU —” i uwagi „brak czujnika”. Laptop z Intel UHD + NVIDIA nadal ma osobne „GPU”. Zgłoszenie PJXW9M.
+- **Pewniejszy odczyt karty NVIDIA**: zapasowy `nvidia-smi` jest próbowany także wtedy, gdy NVML się załadował, ale nie podał temperatury (np. uśpiona karta w Optimusie, laptop z Intel UHD + MX150). Po nieudanej próbie odstęp rośnie (10 s → 30 s → 60 s → 120 s), więc karta nie jest budzona co kilka sekund. `nvidia-smi.exe` jest też szukany w `System32\DriverStore\FileRepository\nv*` (sterowniki DCH).
+- **Diagnoza zamiast „brak czujnika”**: gdy karta NVIDIA jest w komputerze, a żaden odczyt nie działa, widżet pisze **„GPU: brak odczytu z karty NVIDIA”**, a podpowiedź wymienia nazwę karty i powody (brak `nvml.dll`, kod błędu, „NVML nie widzi żadnej karty”, brak `nvidia-smi`) oraz wskazówkę (sterownik NVIDIA, uśpiona karta w Optimusie). Ta sama informacja trafia do `system.txt` w paczce zgłoszenia.
+- **Tryb zasilania z potwierdzeniem (krok 6, Windows 11)**: dawniej dwa `reg add` mogły kończyć się „Odmowa dostępu”, a program pisał „Tryb zasilania skonfigurowany”. Teraz zmiana idzie przez to samo API, którego używają Ustawienia Windows (`PowerSetActiveOverlayScheme`), zapasowo przez `powercfg /overlaysetactive`, a dopiero potem przez rejestr, i **każdy zapis jest odczytywany z powrotem**. Program pokazuje wiersze „Podłączony” / „Na baterii” tylko dla źródeł, których ustawienie potwierdzono. Gdy potwierdzone jest tylko jedno, pojawia się żółta uwaga **„Tryb zasilania ustawiony tylko częściowo”**, a gdy żadne, błąd **„Nie udało się ustawić trybu zasilania”**.
+- **Naprawa WMI z testem klas (krok 38)**: `winmgmt /verifyrepository` sprawdza tylko spójność bazy, a klasy WMI (sieć, dyski) mogą być uszkodzone przy spójnej bazie. Teraz przed i po naprawie program wykonuje test tylko do odczytu (rdzeń, sieć: `Get-NetAdapter` i `Get-NetIPAddress`, dyski: `Get-Disk` i `Get-PhysicalDisk`), a kolejność to: test → `salvage` → test → celowany `mofcomp` uszkodzonych grup → test → pełny reset bazy (tylko przy niespójnej bazie) → test. Komunikat „Naprawiono” pojawia się wyłącznie przy spójnej bazie **i** działających klasach. W przeciwnym razie program zgłasza **„Nie udało się naprawić WMI”** z podpowiedzią (restart, `sfc /scannow`, ostatecznie `winmgmt /resetrepository` po kopii zapasowej). Po każdym `net stop winmgmt` program sprawdza, czy usługa działa, i w razie potrzeby uruchamia ją ponownie.
+- **Audyt kont bez fałszywego alarmu (krok 36)**: audyt czytał flagę `PasswordRequired` jako „konto nie ma hasła”, a to tylko ustawienie „system nie wymaga hasła”, często wyłączone przy kontach Microsoft i logowaniu PIN-em / Windows Hello. Teraz konto Microsoft / Azure AD oraz konto z datą ustawienia hasła dostają zwykłą linię informacyjną, a uwaga zostaje tylko dla konta lokalnego, któremu hasła nigdy nie ustawiono. Zgłoszenie 8DXR7N.
+- **Dziennik bez kolizji zapisu**: cmd.exe nie mógł otworzyć pliku przekierowania, gdy w tej samej chwili miał go otwartego program, więc polecenie w ogóle nie było uruchamiane (kroki 5, 9, 10, 11, 33 i 34), a krok i tak kończył się „OK”. Od startu silnika do jego zakończenia program nie zapisuje już do `.devlog.txt` — własne wpisy odkłada do pliku pomocniczego i wstawia po zakończeniu pracy silnika (zapis atomowy, z odzyskiwaniem po awarii programu). Dzięki temu linie konsoli nie znikają też podczas długich poleceń (np. wielominutowy DISM). Zgłoszenie 4U957K.
+- **Dziennik DISM bez pasków postępu**: wynik `/restorehealth`, `/startcomponentcleanup` i `/analyzecomponentstore` jest czyszczony z klatek paska (sekcja DISM zajmowała 37% dziennika). W zamian co minutę trafia do dziennika jeden wiersz `[DISM]` (albo `[WinSxS]`) ze stanem `dism.exe`, `DismHost.exe` i `TiWorker.exe`. Dochodzą też wpisy diagnostyczne `[PowerMode]` i `[WmiProbe]`.
+- **Poprawki błędów**:
+  - GPU nie pokazywało temperatury na Intel Core i5-8250U (zgłoszenie PJXW9M),
+  - laptop z Intel UHD + NVIDIA zostawał bez odczytu GPU, gdy NVML się ładował, ale nie podawał temperatury,
+  - fałszywe „Konto bez wymaganego hasła” w audycie (zgłoszenie 8DXR7N),
+  - polecenia silnika nieuruchamiane przez kolizję zapisu do dziennika (zgłoszenie 4U957K),
+  - „Tryb zasilania skonfigurowany” i „Baza naprawiona metodą Salvage” pisane bez sprawdzenia wyniku (zgłoszenie 4U957K).
+
+Pełna lista zmian: [wydanie 2.1.7 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.1.7).
+
+> **Zmiana wyniku przebiegu w kroku 6:** na komputerach, na których zapis do rejestru dalej będzie odmawiany, drugi tryb zasilania (zwykle bateria, gdy komputer jest w sieci) pozostanie niepotwierdzony. Pojawi się wtedy uwaga „Tryb zasilania ustawiony tylko częściowo”, a przebieg może kończyć się „z uwagami”. To zamierzone: wcześniej było to fałszywe „OK”.
+
+> **Znane ograniczenie:** audyt certyfikatów (krok 36) może w trybie Szybkim wskazać znane urzędy certyfikacji (np. DigiCert Global Root CA, Starfield, Baltimore CyberTrust Root, XBL Xbox Live) albo certyfikat filtrowania ruchu WWW instalowany przez firmę lub szkołę (np. Forcepoint Cloud CA) jako „niestandardowe certyfikaty główne”. To **fałszywy alarm**: Windows dodaje pierwsze z nich na żądanie przez Windows Update, więc lista „domyślnych” jest zbyt wąska. Rozszerzenie listy jest planowane.
+
+<details>
+<summary>Co wprowadziła wersja 2.1.6 (kliknij, aby rozwinąć)</summary>
 
 Wersja 2.1.6 to **prawdziwy postęp skanów** i seria poprawek w krokach, które do tej pory wyglądały na zawieszone albo pisały nieprawdę. Skan **Windows Defender** pokazuje czas, odczytane dane i **szacunek na podstawie poprzedniego skanu**, a pasek **kontroli SFC** pokazuje faktyczny procent, a program rozpoznaje **wynik SFC**. Dla **dysków HDD** krok rozpoznania typu dysku nie wygląda już na pominięty, a SMART nie pokazuje „zużycia SSD: 0%”. Silnik nadal ma **38 kroków** (tryb Szybki: 29).
 
@@ -39,7 +65,7 @@ Wersja 2.1.6 to **prawdziwy postęp skanów** i seria poprawek w krokach, które
 
 Pełna lista zmian: [wydanie 2.1.6 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.1.6).
 
-> **Znane ograniczenie:** audyt certyfikatów (krok 36) może w trybie Szybkim wskazać znane urzędy certyfikacji (np. DigiCert Global Root CA, Starfield, Baltimore CyberTrust Root, XBL Xbox Live) jako „niestandardowe certyfikaty główne”. To **fałszywy alarm**: Windows dodaje je na żądanie przez Windows Update, więc lista „domyślnych” jest zbyt wąska. Rozszerzenie listy jest planowane.
+</details>
 
 <details>
 <summary>Co wprowadziła wersja 2.1.5 (kliknij, aby rozwinąć)</summary>
@@ -174,7 +200,7 @@ CLEANER by MAG przestał być skryptem `.bat` w oknie konsoli i stał się pełn
 
 ## Spis treści
 
-- [Co nowego w wersji 2.1.6](#co-nowego-w-wersji-216)
+- [Co nowego w wersji 2.1.7](#co-nowego-w-wersji-217)
 - [O programie](#o-programie)
 - [Funkcje](#funkcje)
 - [Wymagania](#wymagania)
@@ -207,7 +233,7 @@ CLEANER by MAG to darmowe narzędzie do porządkowania i optymalizacji Windowsa,
 - **Zarządzanie autostartem** — włączanie i wyłączanie programów uruchamianych z Windows bez usuwania wpisów
 - **Dokładne „Zwolniono”** — karta „Zwolniono X GB” to suma rozmiaru faktycznie usuniętych plików, zapisywana także w historii
 - **Zdrowie dysku (SMART)** — odczyt stanu nośnika (zużycie SSD, sektory, temperatura, czas pracy, błędy) z ostrzeżeniami i radami; dla dysków HDD tylko dane, które mają dla nich sens; tylko odczyt
-- **Temperatury procesora i karty graficznej na żywo** w pasku bocznym, z osobnymi progami kolorów dla CPU i GPU oraz wyjaśnieniem, gdy odczyt jest niemożliwy; na procesorach AMD Ryzen bez ręcznej instalacji sterownika PawnIO, a przy zintegrowanej karcie graficznej — jako jedna temperatura „CPU i GPU”
+- **Temperatury procesora i karty graficznej na żywo** w pasku bocznym, z osobnymi progami kolorów dla CPU i GPU oraz wyjaśnieniem, gdy odczyt jest niemożliwy (także dla kart NVIDIA); na procesorach AMD Ryzen bez ręcznej instalacji sterownika PawnIO, a przy zintegrowanej karcie graficznej (także takiej, której biblioteka czujników nie wymienia) — jako jedna temperatura „CPU i GPU”
 - **Statystyki temperatur z przebiegu** (średnia na karcie, najniższa, najwyższa i średnia w dymku) w podsumowaniu, historii i dzienniku
 - Uwagi przy krokach z ikoną dzwonka i dymkiem z opisem oraz powiązaniem z kartą uwag w podsumowaniu
 - **Filtrowanie wyniku kafelkami** (Wykonane / Pominięte / Do restartu / Błędy) — filtr obejmuje listę operacji i panel uwag
@@ -218,14 +244,15 @@ CLEANER by MAG to darmowe narzędzie do porządkowania i optymalizacji Windowsa,
 - Tworzenie punktu przywracania systemu przed zmianami
 - Wbudowane skanowanie Windows Defender (z czasem, ilością odczytanych danych i szacunkiem na podstawie poprzedniego skanu) i AdwCleaner
 - **Kontrola plików systemowych (SFC) z prawdziwym paskiem postępu** i rozpoznawaniem wyniku (brak uszkodzeń / naprawiono / nie udało się naprawić)
+- **Potwierdzanie wyniku zamiast zakładania sukcesu** — tryb zasilania (krok 6) i naprawa WMI (krok 38) sprawdzają odczytem, czy zmiana naprawdę się udała
 - Opcjonalne skanery na żądanie: **Malwarebytes** i **KVRT** (Kaspersky Virus Removal Tool) — pobierane, uruchamiane i sprzątane automatycznie
 - Aktualizacja zainstalowanych programów przez **winget** (Menedżer pakietów Windows) **z wyborem, co zaktualizować**, z automatyczną instalacją winget, jeśli go brakuje, z obsługą programów przenośnych i z powodem pominięcia przy każdym programie, którego nie udało się zaktualizować
 - Utwardzanie bezpieczeństwa: reguły ASR, ochrona LSA, zabezpieczenie SMB, blokada autoodtwarzania i makr Office, przywrócenie UAC, audyt persystencji i diagnostyka zdrowia systemu
 - Debloat: usuwanie zbędnych aplikacji Windows, wyłączanie zbędnych funkcji, procesów w tle i programów startowych
 - Strojenie sieci: DNS, DNS over HTTPS, parametry TCP oraz reset proxy
-- Czytelne podpowiedzi przy ponad 50 typowych problemach (brak internetu, wyłączona ochrona systemu, blokada przez antywirus, błędy SFC/DISM i wiele innych)
+- Czytelne podpowiedzi przy ponad 50 typowych problemach (brak internetu, wyłączona ochrona systemu, blokada przez antywirus, błędy SFC/DISM, tryb zasilania, WMI i wiele innych)
 - Szczegółowy raport HTML (z awaryjnym trybem `.txt`) po każdym przebiegu, otwierany w programie, z dołączonym raportem wydajności energetycznej Windows (a na laptopach też raportem baterii i uśpienia)
-- **Dziennik diagnostyczny z konsolą silnika** — przy nieoczekiwanym końcu pracy przyczynę widać na samym końcu dziennika
+- **Dziennik diagnostyczny z konsolą silnika** — przy nieoczekiwanym końcu pracy przyczynę widać na samym końcu dziennika; zapis dziennika nie koliduje z silnikiem, a długie operacje (SFC, DISM) zostawiają w nim po jednym wierszu na minutę zamiast pasków postępu
 - Pływająca nakładka z licznikiem kroków, widoczna, gdy okno programu jest zminimalizowane lub nie ma fokusu
 - Blokada uśpienia komputera („keep-awake”) na czas długich operacji
 - Samoinstalacja w Menu Start (aplikacja, skrót do raportów, skrót „Odinstaluj”)
@@ -288,7 +315,7 @@ Poniższe pozycje odpowiadają krokom pokazywanym na liście postępu — częś
 3. Skan AdwCleaner i reset ustawień proxy
 4. Harmonogramy zadań, zadania w tle, priorytety procesora i zarządzanie pamięcią
 5. Rozpoznanie typu dysku (HDD/SSD)
-6. Rozpoznanie urządzenia (laptop / PC) i plan zasilania
+6. Rozpoznanie urządzenia (laptop / PC) i plan zasilania (na Windows 11 z potwierdzeniem odczytem)
 7. Wyłączenie Fast Startup i dopasowanie pliku stronicowania do ilości RAM
 8. Pliki tymczasowe, Downloaded Program Files, Minidump, raporty WER, logi instalatorów, folder Prefetch (tylko HDD) oraz cache GPU we wszystkich profilach użytkowników
 9. Sieć, DNS (Cloudflare/Google), DNS over HTTPS i parametry TCP
@@ -320,7 +347,7 @@ Poniższe pozycje odpowiadają krokom pokazywanym na liście postępu — częś
 35. Konfiguracja Czujnika pamięci (Storage Sense) i cyklicznego zadania konserwacji
 36. Kontrola bezpieczeństwa — audyt persystencji i bezpieczeństwa (tylko raportuje, niczego nie usuwa)
 37. Diagnostyka stanu systemu (na laptopach dodatkowo raport kondycji baterii i raport uśpienia, dołączane do raportu końcowego)
-38. Finalizacja i raport — zbędne programy startowe, cache ikon/miniatur/czcionek, naprawa Eksploratora Windows, baza WMI oraz zapis raportu
+38. Finalizacja i raport — zbędne programy startowe, cache ikon/miniatur/czcionek, naprawa Eksploratora Windows, baza WMI (z testem klas WMI) oraz zapis raportu
 
 W oknie programu temperatury nie mają osobnego kroku: statystyki z całego przebiegu (najniższa, najwyższa, średnia) zbiera widżet i trafiają one na ekran podsumowania i do raportu. Dodatkowy, końcowy odczyt temperatur wykonuje tylko silnik uruchamiany z konsoli (bez okna programu).
 
@@ -328,13 +355,19 @@ W oknie programu temperatury nie mają osobnego kroku: statystyki z całego prze
 
 **Krok 5 (rozpoznanie typu dysku)**: na dysku HDD krok kończy się wynikiem „Dysk HDD - hibernacja pozostawiona bez zmian, bo wyłączamy ją tylko na SSD” (to wynik pozytywny, nie pominięcie). Gdy typu nie da się ustalić, program zakłada SSD, wyłącza hibernację i mówi o tym wprost.
 
+**Krok 6 (tryb zasilania, Windows 11)**: program zmienia tryb zasilania przez to samo API, którego używają Ustawienia Windows (`PowerSetActiveOverlayScheme`, osobno dla zasilania z sieci i z baterii), zapasowo przez `powercfg /overlaysetactive`, a dopiero potem przez rejestr, i **odczytuje każdy zapis z powrotem**. Wiersze „Podłączony” / „Na baterii” są pokazywane tylko dla źródeł, których ustawienie potwierdzono. Oba potwierdzone kończą krok komunikatem „Tryb zasilania skonfigurowany i sprawdzony”. Gdy potwierdzone jest tylko jedno, pojawia się żółta uwaga „Tryb zasilania ustawiony tylko częściowo”, a gdy żadne — błąd „Nie udało się ustawić trybu zasilania”. Plan bazowy „Zrównoważony” jest wypisywany tylko wtedy, gdy polecenie zakończyło się powodzeniem. Gałęzie Windows 10 i komputera stacjonarnego bez zmian. Szczegóły (kody i odczyty) są w dzienniku we wpisach `[PowerMode]`.
+
 **Krok 12 (zdrowie dysku)** sprawdza dysk systemowy: zużycie SSD, rezerwę, realokowane i oczekujące sektory, temperaturę, czas pracy i błędy nośnika. Gdy wszystko jest w porządku, w „Uwagach i podpowiedziach” pojawia się zielona karta „Dysk jest w dobrym stanie” z odczytanymi wartościami (w tym z godzinami pracy dysku NVMe). Gdy coś budzi niepokój (m.in. zużycie SSD od 80%, realokowane lub oczekujące sektory, stan „Warning” / „Unhealthy” według Windows, przewidywana awaria), dostajesz osobną uwagę z radą o kopii ważnych plików. Jeśli odczyt się nie uda (np. maszyna wirtualna, kontroler RAID, część dysków USB), pojawia się informacyjna uwaga, która nie psuje wyniku. **Dla dysków HDD** zużycie nośnika jest pomijane (Windows zwraca tam `0`, co nie ma sensu dla dysku talerzowego): zostają sektory, temperatura, czas pracy i błędy, a w „Diagnostyce zdrowia” pole „Zużycie nośnika” pokazuje „nie dotyczy (dysk HDD)”. Gdy odczyt przez Windows Storage zawodzi, a krok SMART podał zużycie, diagnostyka zdrowia (krok 37) korzysta z tego wyniku zamiast pokazywać „n/d”.
 
 **Kroki 24 i 26 (kontrola SFC)**: pasek pokazuje faktyczny procent podawany przez `sfc.exe`. SFC wypisuje postęp porcjami, więc pasek może skakać — to cecha narzędzia. Dopóki SFC nie poda pierwszego procentu, program co 5 sekund pokazuje „Kontrola plików systemowych (SFC) trwa mm:ss…”, a po 3 minutach bez postępu wyjaśnia, że po czyszczeniu po aktualizacjach to bywa długie i nie jest awarią (SFC czeka wtedy na `TiWorker.exe`). Po zakończeniu program rozpoznaje wynik i podaje jeden z komunikatów: „Nie znaleziono uszkodzonych plików systemowych”, „Znaleziono uszkodzone pliki systemowe i naprawiono je”, „SFC znalazł uszkodzone pliki systemowe, których nie udało się naprawić” (w kroku 26 jako błąd z uwagą o lokalizacji `CBS.log`; w kroku 24 jako ostrzeżenie, bo DISM w kroku 25 może to naprawić) albo „SFC nie mógł wykonać kontroli”. Co minutę do dziennika trafia wiersz `[SFC]` ze stanem `sfc.exe` i `TiWorker.exe`.
 
+**Kroki 25 i 27 (DISM)**: w dzienniku wynik DISM nie zawiera klatek paska postępu (zostaje tekst DISM i informacja, ile klatek pominięto), a co minutę pojawia się wiersz `[DISM]` ze stanem `dism.exe`, `DismHost.exe` i `TiWorker.exe`. Analiza składników w kroku „WinSxS” zostawia analogiczne wpisy `[WinSxS]`.
+
 **Krok 27 (porządki w składnikach systemu)**: przed uruchomieniem DISM silnik sprawdza, czy system czeka na restart (plik `WinSxS\pending.xml` albo klucz `RebootPending`). Jeśli tak, krok kończy się od razu wynikiem „Do restartu” (zamiast czekać do 10 minut na DISM), a program proponuje restart komputera.
 
-**Krok 36 (audyt)**: w trybie Szybkim audyt certyfikatów może wskazać znane, legalne urzędy certyfikacji (np. DigiCert Global Root CA, Starfield, Baltimore CyberTrust Root, XBL Xbox Live) jako „niestandardowe certyfikaty główne”. To fałszywy alarm — Windows dodaje je na żądanie przez Windows Update.
+**Krok 36 (audyt)**: w trybie Szybkim audyt certyfikatów może wskazać znane, legalne urzędy certyfikacji (np. DigiCert Global Root CA, Starfield, Baltimore CyberTrust Root, XBL Xbox Live) albo certyfikat filtrowania ruchu WWW instalowany przez firmę lub szkołę (np. Forcepoint Cloud CA) jako „niestandardowe certyfikaty główne”. To fałszywy alarm — Windows dodaje pierwsze z nich na żądanie przez Windows Update. **Audyt kont**: flaga „system nie wymaga hasła” sama nie oznacza konta bez hasła, więc dla takiego konta audyt dodatkowo pyta `Get-LocalUser`. Konto Microsoft / Azure AD i konto z datą ustawienia hasła dostają zwykłą linię informacyjną (bez uwagi). Uwaga „Konto bez wymaganego hasła” zostaje tylko dla konta lokalnego, któremu hasła nigdy nie ustawiono. Gdy `Get-LocalUser` jest niedostępny (np. niektóre wydania Server), zostaje dotychczasowa uwaga, a konto lokalne, któremu hasło ustawiono i potem usunięto, nie zostanie oznaczone.
+
+**Krok 38 (baza WMI)**: kolejność to test klas → (gdy zdrowe: bez zmian) → `salvage` → test → celowany `mofcomp` tylko uszkodzonych grup (sieć: `NetAdapterCim*.mof` i `NetTCPIP*.mof`, dyski: `storagewmi*.mof`) → test → pełny reset bazy i rejestracja, **tylko gdy baza jest niespójna** → test. Test jest tylko do odczytu i obejmuje rdzeń (`Win32_OperatingSystem`), sieć (`Get-NetAdapter`, `Get-NetIPAddress`) oraz dyski (`Get-Disk`, `Get-PhysicalDisk`); brak polecenia w systemie to „nie dotyczy”, a nie usterka. „Naprawiono bazę WMI” program pisze wyłącznie przy spójnej bazie i działających klasach. W przeciwnym razie zgłasza „Nie udało się naprawić WMI” (w podsumowaniu „BŁĄD Naprawa WMI”) z podpowiedzią: restart, `sfc /scannow`, ostatecznie `winmgmt /resetrepository` po kopii zapasowej. Po każdym `net stop winmgmt` program sprawdza, czy usługa działa, i w razie potrzeby uruchamia ją ponownie. Szczegóły są w dzienniku (`WMI_REPO_OK`, `WMI_CLASS_OK` oraz wpisy `[WmiProbe]`).
 
 </details>
 
@@ -348,7 +381,7 @@ W oknie programu temperatury nie mają osobnego kroku: statystyki z całego prze
 | pomarańczowy | od 65 °C | od 60 °C |
 | czerwony | od 80 °C | od 75 °C |
 
-Brak odczytu jest szary. Kliknięcie widżetu wstrzymuje i wznawia odczyt, a w podpowiedzi widać źródło wartości oraz — gdy czegoś brakuje — przyczynę (np. brak uprawnień administratora, nieudane załadowanie biblioteki czujników, brak sterownika PawnIO, procesor wykryty bez udostępnionej temperatury).
+Brak odczytu jest szary. Kliknięcie widżetu wstrzymuje i wznawia odczyt, a w podpowiedzi widać źródło wartości oraz — gdy czegoś brakuje — przyczynę (np. brak uprawnień administratora, nieudane załadowanie biblioteki czujników, brak sterownika PawnIO, procesor wykryty bez udostępnionej temperatury, brak odczytu z karty NVIDIA).
 
 **Skąd pochodzą odczyty** (źródła są sprawdzane po kolei, a każdy odczyt trafia przez test sensowności; wartości spoza zakresu, w tym zerowe i od 125 °C wzwyż, są odrzucane):
 
@@ -357,7 +390,11 @@ Brak odczytu jest szary. Kliknięcie widżetu wstrzymuje i wznawia odczyt, a w p
 
 Biblioteka LibreHardwareMonitor jest pobierana raz do trwałego folderu, a proces pomocniczy działa przez cały czas pracy widżetu.
 
-**Zintegrowana karta graficzna — jedna temperatura.** Gdy w komputerze są wyłącznie karty zintegrowane z procesorem (Intel HD / UHD / Iris / Arc w procesorach, AMD „Radeon Graphics”, Vega, 780M i podobne), a żadna z nich nie ma własnego czujnika, GPU leży w tym samym układzie co CPU i osobny odczyt nie istnieje. Program pokazuje wtedy **jedną temperaturę „CPU i GPU”**: w pasku bocznym jedna pozycja na całą szerokość z linijką „Zintegrowana karta graficzna”, w podsumowaniu i w Historii jedna wartość na karcie „Temperatury”, a w dymku jeden wiersz „Procesor i grafika” z jedną legendą progów (65 / 80 °C). Dziennik ma wtedy jeden wiersz „Procesor i zintegrowana karta graficzna (CPU + GPU)”. Komputery z kartą dedykowaną (NVIDIA, AMD Radeon RX, Intel Arc A / B), z kartą zintegrowaną i dedykowaną naraz (laptop Intel + NVIDIA) oraz ze zintegrowaną kartą, która ma własny czujnik, pokazują CPU i GPU osobno jak dotąd. Gdy program nie zna sprzętu, niczego nie zgaduje. Starsze wpisy Historii (sprzed 2.1.5) zostają bez zmian. Przy jednej temperaturze odczyt jest zwykle przybliżony (strefy ACPI), a źródło widać w podpowiedzi.
+**Karty NVIDIA i zapasowy `nvidia-smi`.** `nvidia-smi` jest próbowany, gdy brakuje odczytu GPU, a w komputerze jest karta NVIDIA (rozpoznawana z biblioteki czujników albo z nazw kart w systemie), oraz gdy NVML się nie załadował. Dotyczy to także laptopów z przełączaniem grafiki (Intel UHD + NVIDIA, np. MX150), w których NVML bywa załadowany, ale uśpiona karta nie podaje temperatury. Po każdej nieudanej próbie odstęp rośnie (10 s → 30 s → 60 s → 120 s), a sukces wraca do 10 s, więc uśpiona karta nie jest budzona co kilka sekund. `nvidia-smi.exe` jest szukany w `System32`, `NVSMI` oraz w `System32\DriverStore\FileRepository\nv*` (sterowniki DCH; wybierany najnowszy). Komputer bez karty NVIDIA nie uruchamia `nvidia-smi`. Gdy karta NVIDIA jest w systemie, a żaden odczyt nie działa, widżet pisze **„GPU: brak odczytu z karty NVIDIA”** (to usterka odczytu, a nie komputer bez czujnika), a podpowiedź wymienia nazwę karty, powody (brak `nvml.dll`, kod `nvmlInit`, „NVML nie widzi żadnej karty”, kody błędów uchwytu i temperatury, brak `nvidia-smi`, wyjście bez liczby, odczyt z biblioteki czujników) i wskazówkę (sterownik NVIDIA, uśpiona karta w Optimusie). Ta sama informacja trafia do linii diagnostycznej w `system.txt`.
+
+**Zintegrowana karta graficzna — jedna temperatura.** Gdy w komputerze są wyłącznie karty zintegrowane z procesorem (Intel HD / UHD / Iris / Arc w procesorach, AMD „Radeon Graphics”, Vega, 780M i podobne), a żadna z nich nie ma własnego czujnika, GPU leży w tym samym układzie co CPU i osobny odczyt nie istnieje. Program pokazuje wtedy **jedną temperaturę „CPU i GPU”**: w pasku bocznym jedna pozycja na całą szerokość z linijką „Zintegrowana karta graficzna”, w podsumowaniu i w Historii jedna wartość na karcie „Temperatury”, a w dymku jeden wiersz „Procesor i grafika” z jedną legendą progów (65 / 80 °C). Dziennik ma wtedy jeden wiersz „Procesor i zintegrowana karta graficzna (CPU + GPU)”.
+
+Karty program rozpoznaje z **dwóch źródeł**: z listy sprzętu biblioteki LibreHardwareMonitor oraz z nazw kart graficznych podawanych przez system (`Win32_VideoController`). Drugie źródło jest potrzebne, bo biblioteka nie zawsze wymienia zintegrowaną grafikę (np. Intel UHD 620 w procesorach Core 8. generacji, takich jak i5-8250U). Nazwy klasyfikowane są jako zintegrowane, dedykowane (NVIDIA, Intel Arc A / B, Radeon RX / Pro) albo wirtualne (Microsoft Basic Display, Remote Display, Hyper-V, VMware, VirtualBox, Parsec, DisplayLink itp.), a te ostatnie są pomijane. Jedna temperatura jest pokazywana tylko wtedy, gdy jest co najmniej jedna karta zintegrowana i **żadnej** dedykowanej w żadnym ze źródeł. Komputery z kartą dedykowaną, z kartą zintegrowaną i dedykowaną naraz (laptop Intel + NVIDIA) oraz ze zintegrowaną kartą, która ma własny czujnik, pokazują CPU i GPU osobno jak dotąd. Gdy program nie zna sprzętu, niczego nie zgaduje. Starsze wpisy Historii (sprzed 2.1.5) zostają bez zmian i nadal pokazują „GPU niedostępne”. Przy jednej temperaturze odczyt jest zwykle przybliżony (strefy ACPI), a źródło widać w podpowiedzi.
 
 **Procesory AMD Ryzen i sterownik PawnIO.** Na Ryzenach LibreHardwareMonitor czyta temperaturę przez sterownik PawnIO. Gdy go w systemie nie ma, program:
 
@@ -424,7 +461,9 @@ Te trzy pozycje działają w oknie programu, bez udziału silnika czyszczenia. N
 - Na końcu raportu dołączany jest raport wydajności energetycznej Windows (`powercfg /energy`), generowany dopiero po zakończeniu pracy i przywróceniu oryginalnych ustawień uśpienia/wygaszania ekranu, dzięki czemu odzwierciedla rzeczywisty stan systemu. Gdy polecenie nie utworzy pliku, program ponawia próbę w kolejnych folderach, a jeśli i to się nie uda, dodaje do raportu sekcję zastępczą „Zasilanie” z komunikatami i podstawowymi danymi o planie zasilania. Na laptopach dołączane są też raport kondycji baterii i raport uśpienia.
 - Skrót **„Raporty”** w Menu Start prowadzi bezpośrednio do folderu z raportami.
 - Silnik nadal generuje historię ostatnich 20 sesji (ile miejsca zwalniano i ile trwało czyszczenie) na podstawie zapisanych raportów.
-- **Dziennik** (`.devlog.txt`) otwierasz w programie przyciskiem „Dziennik” w „O programie”. Jest zapisywany podczas czyszczenia, a jego rozmiar jest ograniczony do 1 MB (najstarsze wpisy są przycinane). Zawiera m.in. wpisy silnika, sekcję „Sprawdzanie wersji (GitHub)”, każdą linię konsoli silnika (`[KONSOLA]`, razem z komunikatami cmd.exe) oraz diagnostykę kontroli SFC (`[SFC]`, wiersz co minutę) i skanu Defendera (`[DefenderScan]`). Gdy silnik skończy pracę nieoczekiwanie, na końcu dziennika jest kod wyjścia i ostatnie 30 linii konsoli (`[KONSOLA-KONIEC]`), więc przyczynę widać także w paczce zgłoszenia. Znane, nieszkodliwe stany (np. `Invalid property` przy uszkodzonym WMI Storage albo `Invalid namespace` przy BitLockerze w systemie bez BitLockera) są zapisywane jako zwykła informacja, a nie jako `[!] BŁĄD`. Nagłówek dziennika podaje wersję i dokładną kompilację programu.
+- **Dziennik** (`.devlog.txt`) otwierasz w programie przyciskiem „Dziennik” w „O programie”. Jest zapisywany podczas czyszczenia, a jego rozmiar jest ograniczony do 1 MB (najstarsze wpisy są przycinane). Zawiera m.in. wpisy silnika, sekcję „Sprawdzanie wersji (GitHub)”, każdą linię konsoli silnika (`[KONSOLA]`, razem z komunikatami cmd.exe), diagnostykę kontroli SFC (`[SFC]`, wiersz co minutę), DISM (`[DISM]` i `[WinSxS]`, wiersz co minutę), skanu Defendera (`[DefenderScan]`), trybu zasilania (`[PowerMode]`) i testu klas WMI (`[WmiProbe]`). Gdy silnik skończy pracę nieoczekiwanie, na końcu dziennika jest kod wyjścia i ostatnie 30 linii konsoli (`[KONSOLA-KONIEC]`), więc przyczynę widać także w paczce zgłoszenia. Znane, nieszkodliwe stany (np. `Invalid property` przy uszkodzonym WMI Storage albo `Invalid namespace` przy BitLockerze w systemie bez BitLockera) są zapisywane jako zwykła informacja, a nie jako `[!] BŁĄD`. Nagłówek dziennika podaje wersję i dokładną kompilację programu.
+  - **Zapis bez kolizji z silnikiem**: od startu silnika do jego zakończenia program nie dotyka `.devlog.txt` — własne wpisy (linie konsoli, wpisy zdarzeń) trafiają do pliku pomocniczego `.devlog.txt.gui` i są wstawiane do dziennika zaraz po zakończeniu pracy silnika. Dzięki temu cmd.exe nie traci możliwości otwarcia pliku przekierowania, a linie konsoli nie znikają podczas długich poleceń. W obrębie kroku linie konsoli znajdują się **przed** wpisami silnika z tego kroku (a nie są z nimi przeplecione); kolejność kroków i ich nagłówków jest bez zmian. Gdy dziennik jest zajęty, wpisy zostają w pliku pomocniczym i są wstawiane przy następnej okazji (także po awarii programu).
+  - **DISM w dzienniku**: klatki paska postępu są pomijane (zostaje tekst DISM i informacja, ile klatek pominięto).
 
 ### Karta „Zwolniono”
 
@@ -450,7 +489,7 @@ Przycisk **„Zgłoś problem”** w pasku bocznym otwiera okno, w którym opisu
 - **własny obrazek (dodatkowo)** — do 3 obrazków (PNG, JPG, BMP, GIF, WEBP), np. zrzut innego okna albo komunikatu o błędzie; miniatury widać w oknie, a „Usuń” czyści wybór. Obrazki dodasz **przyciskiem „Dodaj”**, **przeciągając plik** na okno zgłoszenia albo **wklejając obraz ze schowka** (Ctrl+V w polu opisu, także plik skopiowany w Eksploratorze),
 - **dziennik** z ostatniego przebiegu,
 - **podsumowanie wyniku** (dane ekranu wyniku, żeby autor mógł go odtworzyć),
-- **informacje o systemie** (wersja i kompilacja programu, wersja Windows, architektura komputera i informacja, czy program działa w emulacji, uprawnienia administratora, tryb ostatniego przebiegu oraz — gdy widżet nie widzi temperatury procesora — jedna linia diagnostyczna z przyczyną).
+- **informacje o systemie** (wersja i kompilacja programu, wersja Windows, architektura komputera i informacja, czy program działa w emulacji, uprawnienia administratora, tryb ostatniego przebiegu oraz — gdy widżet nie widzi temperatury procesora albo karty NVIDIA — jedna linia diagnostyczna z przyczyną, a także lista kart graficznych widzianych przez system).
 
 Pozycji, których jeszcze nie ma (np. dziennik przed pierwszym przebiegiem), nie da się wybrać. Z zaznaczonych elementów program składa **paczkę ZIP** i zapisuje ją w folderze `Dokumenty\CLEANER by MAG\Zgloszenia`. Przyciskiem **„Wyślij do autora”** wysyłasz ją bez zakładania konta i bez logowania, opcjonalnie z kontaktem do siebie, jeśli chcesz dostać odpowiedź. Każde zgłoszenie dostaje **sześcioznakowy numer** (np. `AB12CD`), który jest w nazwie pliku ZIP, w notatce w środku i w wiadomości u autora. Zgłoszenia nie trafiają na GitHub.
 
@@ -492,6 +531,7 @@ Pełne odinstalowanie usuwa też wpisy w Harmonogramie zadań i w rejestrze doda
 - Tryby Pełny i Szybki **zamykają otwarte okna przeglądarki** oraz **trwale usuwają folder `Windows.old`**, jeśli istnieje — program informuje o tym przed rozpoczęciem.
 - Odczyt zdrowia dysku (SMART), podgląd przed czyszczeniem i zajęte miejsce są **tylko do odczytu** — niczego nie usuwają ani nie zmieniają w systemie. Zarządzanie autostartem wyłącza programy bez kasowania ich wpisów, więc każdą zmianę można cofnąć. Progi ostrzeżeń SMART są ustawione „na wyczucie” i mogą być jeszcze korygowane na podstawie zgłoszeń.
 - Skan Windows Defender (krok 2) jest skanem **szybkim**, a Defender nie podaje procentowego postępu — pasek i szacunek czasu opierają się na poprzednim skanie, więc pierwszy skan nie ma szacunku. Kontrola SFC po czyszczeniu po aktualizacjach potrafi trwać długo, bo czeka na usługę serwisowania Windows (`TiWorker.exe`); to nie jest awaria.
+- **Tryb zasilania i naprawa WMI** (kroki 6 i 38) potwierdzają wynik odczytem, więc na komputerach, na których Windows odmawia zmiany (np. zapis do rejestru trybów zasilania) przebieg może kończyć się „z uwagami” zamiast fałszywego „OK”. Naprawa WMI nie resetuje bazy automatycznie, gdy baza jest spójna, a uszkodzone są tylko klasy — wtedy, jeśli celowany `mofcomp` nie pomoże, program zgłosi niepowodzenie i podpowie dalsze kroki (restart, `sfc /scannow`, ostatecznie `winmgmt /resetrepository` po kopii zapasowej).
 - Po zakończeniu wszystkich kroków program uruchamia krótką (ok. 10 sekund) diagnostykę wydajności energetycznej Windows (`powercfg /energy`) na potrzeby raportu końcowego — to nieszkodliwy, wyłącznie odczytowy pomiar.
 - Odczyt temperatur korzysta z biblioteki LibreHardwareMonitor pobieranej jednorazowo z internetu; jeśli Windows Defender ją zablokuje, widżet podaje przyczynę zamiast pustego pola.
 - Na procesorach AMD Ryzen program może na czas swojego działania zainstalować sterownik **PawnIO** (oficjalny instalator, weryfikacja SHA256) i usunąć go po zamknięciu. Jeśli sterownik był już w systemie, program go nie zmienia. Możesz to wyłączyć plikiem `Tools\PawnIO\disabled.txt`.
@@ -510,4 +550,4 @@ Projekt udostępniony na licencji MIT. Możesz swobodnie używać, modyfikować 
 
 ## Autor
 
-Autor: **MAG** | Wersja: **2.1.6** (16/11/2026)
+Autor: **MAG** | Wersja: **2.1.7** (29/11/2026)
