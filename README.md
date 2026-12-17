@@ -546,7 +546,15 @@ Na końcu działania program pyta, czy chcesz postawić autorowi symboliczną ka
 
 ## Licencja
 
-Projekt udostępniony na licencji MIT. Możesz swobodnie używać, modyfikować i dystrybuować z zachowaniem informacji o autorze.
+Copyright © 2026 Patryk Magiera. Wszelkie prawa zastrzeżone.
+
+CLEANER by MAG można bezpłatnie pobrać i używać na własne potrzeby.
+Bez pisemnej zgody autora nie wolno go sprzedawać, rozpowszechniać,
+modyfikować ani publikować jako własnego, poza przypadkami,
+na które zezwala prawo.
+Program jest udostępniany „tak jak jest”, bez gwarancji. W zakresie
+dozwolonym przez prawo autor nie odpowiada za szkody wynikłe z jego
+używania.
 
 ## Autor
 
