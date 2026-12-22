@@ -1,9 +1,25 @@
+CLEANER by MAG - licencja
+
 Copyright © 2026 Patryk Magiera. Wszelkie prawa zastrzeżone.
 
 CLEANER by MAG można bezpłatnie pobrać i używać na własne potrzeby.
 Bez pisemnej zgody autora nie wolno go sprzedawać, rozpowszechniać,
 modyfikować ani publikować jako własnego, poza przypadkami,
 na które zezwala prawo.
-Program jest udostępniany „tak jak jest”, bez gwarancji. W zakresie
-dozwolonym przez prawo autor nie odpowiada za szkody wynikłe z jego
-używania.
+Program jest udostępniany bezpłatnie, bez zapewnienia, że będzie działał
+bezbłędnie. Zasady odpowiedzialności, osobne dla konsumentów i
+przedsiębiorców, określa pkt 4 regulaminu. Nie wyłącza on odpowiedzialności
+za szkody na osobie, wyrządzone umyślnie lub wskutek rażącego niedbalstwa
+ani takiej, której zgodnie z prawem nie można wyłączyć.
+
+Składniki innych autorów. Program korzysta z bibliotek Qt i PySide6 na
+licencji GNU LGPL v3 (© The Qt Company Ltd. i inni autorzy) oraz z
+innych składników wymienionych w pliku THIRD_PARTY_NOTICES.txt, każdego
+na jego własnej licencji. Niniejsza licencja dotyczy wyłącznie kodu i
+materiałów autora programu i nie ogranicza praw, które przysługują Ci na
+mocy licencji tych składników. W szczególności, w zakresie wymaganym
+przez licencję LGPL v3, wolno Ci zastąpić biblioteki Qt i PySide6
+własną, zmodyfikowaną, zgodną wersją, na warunkach tej licencji, oraz
+dokonywać inżynierii wstecznej programu w zakresie potrzebnym do usuwania
+błędów powstałych po takiej modyfikacji. W tym zakresie zakaz modyfikowania programu zawarty powyżej
+nie obowiązuje.
