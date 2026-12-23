@@ -1,0 +1,98 @@
+﻿CLEANER by MAG - informacje o komponentach firm trzecich
+
+Program CLEANER by MAG (Copyright © 2026 Patryk Magiera) korzysta z oprogramowania innych autorów. Każdy z poniższych komponentów jest udostępniany na własnej licencji i na jej warunkach go używamy. Licencja programu (LICENSE.txt) dotyczy wyłącznie kodu i materiałów autora programu - nie zmienia ani nie ogranicza licencji komponentów wymienionych niżej.
+
+Pełne teksty licencji są w folderze „Licencje” w folderze programu (domyślnie C:\Program Files\CLEANER by MAG\Licencje). Ten plik leży w folderze „Prawa” (C:\Program Files\CLEANER by MAG\Prawa), obok regulaminu i licencji programu. Dokładne wersje bibliotek użytych w danym wydaniu i adresy ich kodu źródłowego wypisuje plik Licencje\ZRODLA_BIBLIOTEK.txt.
+
+Stan na kompilację 2.2.0.105 (program instalowany instalatorem, folder programu z osobnymi bibliotekami).
+
+
+========================================================================
+1. Qt 6 i PySide6 (Qt for Python)
+========================================================================
+Autorzy:   Copyright © The Qt Company Ltd. i inni autorzy.
+Strony:    https://www.qt.io   https://doc.qt.io/qtforpython-6/
+Licencja:  GNU Lesser General Public License, wersja 3 (LGPL-3.0-only).
+Teksty:    Licencje/LGPL-3.0.txt oraz Licencje/GPL-3.0.txt
+           (LGPL v3 odwołuje się do GPL v3, dlatego dołączone są oba).
+
+Qt i PySide6 są udostępniane do wyboru: na licencji komercyjnej albo na LGPL v3 / GPL v2 / GPL v3. CLEANER by MAG używa ich na warunkach LGPL v3.
+
+Co jest użyte: moduły PySide6.QtCore, PySide6.QtGui i PySide6.QtWidgets oraz towarzyszące im biblioteki i wtyczki Qt (m.in. wtyczka platformy Windows, style, formaty obrazów), zainstalowane razem z programem jako osobne pliki w podfolderze „_internal” folderu programu (biblioteki dynamiczne DLL, moduły PySide6 i wtyczki Qt). Program nie jest z nimi połączony statycznie. Autor programu nie zmieniał kodu Qt ani PySide6.
+
+Wersje Qt i PySide6 użyte w danym wydaniu wyświetla strona „O programie”.
+
+Qt i logo Qt są znakami towarowymi The Qt Company Ltd. Program nie jest produktem The Qt Company i nie jest przez nią popierany.
+
+Twoje prawa wynikające z LGPL v3:
+  - Wolno Ci używać programu z inną, w tym własną i zmodyfikowaną, wersją bibliotek Qt i PySide6 (zgodną z nimi interfejsem), na warunkach LGPL v3.
+  - Licencja programu nie zabrania takiej modyfikacji ani inżynierii wstecznej programu w zakresie potrzebnym do usuwania błędów powstałych po niej (zob. LICENSE.txt).
+  - Masz prawo do tekstów licencji LGPL v3 i GPL v3 (folder „Licencje”) oraz do kodu źródłowego Qt i PySide6 (niżej).
+
+Kod źródłowy Qt i PySide6 (dostępne są wszystkie wydania, także to użyte w programie):
+  Qt:       https://download.qt.io/official_releases/qt/
+            https://code.qt.io/cgit/qt/
+  PySide6:  https://code.qt.io/cgit/pyside/pyside-setup.git/
+            https://pypi.org/project/PySide6/  (pliki źródłowe: „Download files”)
+
+Jak uruchomić program z inną wersją Qt lub PySide6:
+CLEANER by MAG jest zainstalowany w folderze (domyślnie C:\Program Files\CLEANER by MAG). Biblioteki Qt i PySide6 leżą w nim jako zwykłe, osobne pliki:
+  _internal\PySide6\Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll (oraz pozostałe Qt6*.dll),
+  _internal\PySide6\plugins\ (wtyczki Qt: platforms\qwindows.dll, styles, imageformats, ...),
+  _internal\PySide6\QtCore.pyd, QtGui.pyd, QtWidgets.pyd oraz _internal\shiboken6\ (moduły wiążące PySide6 z Qt).
+Aby użyć własnej lub zmodyfikowanej wersji:
+  1. Zamknij program (także z zasobnika / Menedżera zadań).
+  2. Zrób kopię całego folderu programu. Podmiana plików w Program Files wymaga uprawnień administratora (program też działa jako administrator, dlatego folder jest chroniony przed zapisem przez zwykłe konta).
+  3. Zastąp pliki wymienione wyżej własnymi. Biblioteki Qt, moduły PySide6 (.pyd) i shiboken6 muszą pochodzić z tego samego wydania Qt for Python (np. z pakietu PySide6 o tej samej wersji pobranego przez „pip download PySide6==<wersja>”); wersję użytą w programie podaje strona „O programie” i plik Licencje\ZRODLA_BIBLIOTEK.txt.
+  4. Uruchom program. Jeśli coś pójdzie nie tak, przywróć kopię folderu albo uruchom instalator ponownie.
+Program nie sprawdza sum kontrolnych bibliotek Qt przy starcie i niczego nie robi, aby podmianę uniemożliwić. Aktualizacja programu przez instalator zastępuje podmienione pliki wersjami z wydania.
+Przebudowa programu ze źródeł nie jest do tego potrzebna. Na prośbę przesłaną autorowi (strona projektu: https://github.com/dineromagiero/CLEANER-by-MAG albo przycisk „Zgłoś problem” w programie) autor udostępni także kod aplikacji i skrypty budowania (build_exe.bat, CLEANER_by_MAG.spec), jeśli ktoś chce zbudować program samodzielnie z inną wersją biblioteki.
+
+
+========================================================================
+2. Kod innych autorów wewnątrz Qt
+========================================================================
+Biblioteki Qt zawierają kod innych autorów (m.in. FreeType, HarfBuzz, libpng, zlib, PCRE2), udostępniany na ich własnych licencjach. Pełna lista z tekstami licencji: https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+
+========================================================================
+3. Python (CPython)
+========================================================================
+Autorzy:   Copyright © 2001 Python Software Foundation. Wszelkie prawa zastrzeżone.
+Strona:    https://www.python.org
+Licencja:  Python Software Foundation License, wersja 2 (PSF-2.0).
+Tekst:     Licencje/PSF-Python.txt
+
+Środowisko uruchomieniowe Pythona i jego biblioteka standardowa są zainstalowane razem z programem (folder _internal). Wersja Pythona dla Windows zawiera też komponenty innych autorów (m.in. OpenSSL na licencji Apache 2.0 - tekst: Licencje/Apache-2.0.txt - oraz libffi, zlib, expat). Ich wykaz: https://docs.python.org/3/license.html
+
+
+========================================================================
+4. PyInstaller
+========================================================================
+Autorzy:   Copyright (c) 2010-2023 PyInstaller Development Team;
+           Copyright (c) 2005-2009 Giovanni Bajo.
+Strona:    https://pyinstaller.org   https://github.com/pyinstaller/pyinstaller
+Licencja:  GNU General Public License v2 lub nowsza, z wyjątkiem dla bootloadera (Bootloader Exception); moduły i skrypty uruchomieniowe - Apache License 2.0.
+Tekst:     Licencje/PyInstaller-COPYING.txt
+
+PyInstaller służy do zbudowania programu, a jego bootloader jest wbudowany w plik „CLEANER by MAG.exe”. Wyjątek dla bootloadera daje prawo do osadzania go w programach i do ich dystrybucji bez ograniczeń wynikających z GPL (z wyłączeniem zmian samego PyInstallera).
+
+
+========================================================================
+5. Środowisko uruchomieniowe Microsoft Visual C++
+========================================================================
+Z programem są zainstalowane biblioteki środowiska uruchomieniowego Microsoft Visual C++ (np. vcruntime140.dll, msvcp140.dll), wymagane przez Pythona i Qt. Są rozpowszechniane na warunkach licencji Microsoftu dla plików redystrybucyjnych Visual C++ (prawo do dołączania do aplikacji). Pakiety PySide6 mogą też zawierać d3dcompiler_47.dll (Microsoft) oraz opengl32sw.dll (Mesa 3D, licencja MIT) - jeśli występują w folderze _internal, działają na ich własnych licencjach.
+
+
+========================================================================
+6. Narzędzia pobierane z internetu (NIE są częścią programu)
+========================================================================
+Podczas pracy program może pobrać lub uruchomić narzędzia innych firm. Nie są one dołączone do programu ani przez niego rozpowszechniane - pobierane są bezpośrednio od ich wydawców i podlegają ich własnym licencjom i warunkom użytkowania:
+  - winget / Instalator aplikacji (Microsoft),
+  - Malwarebytes i AdwCleaner (Malwarebytes),
+  - Kaspersky Virus Removal Tool (Kaspersky),
+  - LibreHardwareMonitor (licencja MPL 2.0) oraz sterownik PawnIO - do odczytu temperatur,
+  - pakiety redystrybucyjne Microsoft Visual C++ (jeśli ich brakuje).
+Przejściowy plik „CLEANER.by.MAG.v2.2.exe” w wydaniu na GitHubie (mostek do instalatora) jest osobnym, niewielkim programem zbudowanym w Pythonie i PyInstallerze (Python: PSF-2.0; Tcl/Tk: licencja w stylu BSD; bootloader PyInstaller: GPL-2.0-or-later z wyjątkiem). Nie zawiera Qt ani PySide6.
+Usługi sieciowe używane przez program lub ustawiane przez niego (Cloudflare DNS / Google DNS, GitHub, Cloudflare Workers, Resend) nie są oprogramowaniem dołączonym do programu.
+Instalator programu (Inno Setup, Copyright © Jordan Russell i Martijn Laan) jest używany do zbudowania pliku instalacyjnego; środowisko uruchomieniowe instalatora zawiera licencję w kodzie Setup.exe i nie jest instalowane w folderze programu.
