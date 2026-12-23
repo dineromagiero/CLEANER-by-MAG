@@ -30,7 +30,7 @@ Silnik czyszczenia został w wersji 2.2 przepisany na **Pythona**. Kroków nadal
 - **Czytelniejszy postęp**: liczniki czasu przy Defenderze, DISM, SFC, KVRT i Oczyszczaniu dysku.
 - **Poprawki błędów**, m.in. wynik skanu KVRT pochodzi teraz z jego raportu.
 
-Pełna lista zmian: [wydanie 2.2 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.2). Starsze wersje: [wszystkie wydania](https://github.com/dineromagiero/CLEANER-by-MAG/releases).
+Pełna lista zmian: [wydanie 2.2 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.2).
 
 ## Spis treści
 
