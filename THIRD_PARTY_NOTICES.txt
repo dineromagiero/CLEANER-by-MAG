@@ -4,7 +4,7 @@ Program CLEANER by MAG (Copyright © 2026 Patryk Magiera) korzysta z oprogramowa
 
 Pełne teksty licencji są w folderze „Licencje” w folderze programu (domyślnie C:\Program Files\CLEANER by MAG\Licencje). Ten plik leży w folderze „Prawa” (C:\Program Files\CLEANER by MAG\Prawa), obok regulaminu i licencji programu. Dokładne wersje bibliotek użytych w danym wydaniu i adresy ich kodu źródłowego wypisuje plik Licencje\ZRODLA_BIBLIOTEK.txt.
 
-Stan na kompilację 2.2.0.105 (program instalowany instalatorem, folder programu z osobnymi bibliotekami).
+Stan na kompilację 2.2.1.14 (program instalowany instalatorem, folder programu z osobnymi bibliotekami).
 
 
 ========================================================================
@@ -93,6 +93,6 @@ Podczas pracy program może pobrać lub uruchomić narzędzia innych firm. Nie s
   - Kaspersky Virus Removal Tool (Kaspersky),
   - LibreHardwareMonitor (licencja MPL 2.0) oraz sterownik PawnIO - do odczytu temperatur,
   - pakiety redystrybucyjne Microsoft Visual C++ (jeśli ich brakuje).
-Przejściowy plik „CLEANER.by.MAG.v2.2.exe” w wydaniu na GitHubie (mostek do instalatora) jest osobnym, niewielkim programem zbudowanym w Pythonie i PyInstallerze (Python: PSF-2.0; Tcl/Tk: licencja w stylu BSD; bootloader PyInstaller: GPL-2.0-or-later z wyjątkiem). Nie zawiera Qt ani PySide6.
+Przejściowy plik „CLEANER.by.MAG.v2.2.1.exe” w wydaniu na GitHubie (mostek do instalatora) jest osobnym, niewielkim programem zbudowanym w Pythonie i PyInstallerze (Python: PSF-2.0; Tcl/Tk: licencja w stylu BSD; bootloader PyInstaller: GPL-2.0-or-later z wyjątkiem). Nie zawiera Qt ani PySide6.
 Usługi sieciowe używane przez program lub ustawiane przez niego (Cloudflare DNS / Google DNS, GitHub, Cloudflare Workers, Resend) nie są oprogramowaniem dołączonym do programu.
 Instalator programu (Inno Setup, Copyright © Jordan Russell i Martijn Laan) jest używany do zbudowania pliku instalacyjnego; środowisko uruchomieniowe instalatora zawiera licencję w kodzie Setup.exe i nie jest instalowane w folderze programu.
