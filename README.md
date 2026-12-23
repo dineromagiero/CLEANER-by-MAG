@@ -5,7 +5,7 @@
 <h1 align="center">CLEANER by MAG</h1>
 
 <p align="center">
-  <img alt="Wersja" src="https://img.shields.io/badge/wersja-2.2-blue">
+  <img alt="Wersja" src="https://img.shields.io/badge/wersja-2.2.1-blue">
   <img alt="Platforma" src="https://img.shields.io/badge/platforma-Windows%2010%20%2F%2011-0078D6">
   <img alt="Technologia" src="https://img.shields.io/badge/aplikacja-Python%20%2B%20Qt%20%2B%20PowerShell-lightgrey">
 </p>
@@ -15,26 +15,25 @@
 Silnik czyszczenia został w wersji 2.2 przepisany na **Pythona**. Kroków nadal jest **38**, a zmiany w ich działaniu (m.in. AdwCleaner i Malwarebytes poza czyszczeniem) są opisane niżej.
 
 <p align="center">
-  <img alt="Ekran startowy CLEANER by MAG z wyborem trybu" src="https://github.com/user-attachments/assets/97655a1a-dadf-4bd3-bd22-2bfb76b34321" width="760" />
+  <img alt="Ekran startowy CLEANER by MAG z wyborem trybu" src="https://github.com/user-attachments/assets/f3e471a2-8e19-4c8e-a642-ccd508388ef4" width="760" />
 <br>
   <em>Ekran startowy: wybór trybu czyszczenia (Windows 10).</em>
 </p>
 
-## Co nowego w wersji 2.2
+## Co nowego w wersji 2.2.1
 
-- **Instalator**: regulamin, skróty i wpis w „Aplikacje i funkcje”. Dane leżą w `%ProgramData%\CLEANER by MAG`, więc aktualizacja ich nie rusza.
-- **Aplikacje Windows**: sam wybierasz, które zostają, a które czyszczenie ma usunąć.
-- **Nowe narzędzia**: odinstalowywanie programów i usuwanie plików pobranych przez program.
-- **Ignorowanie alertów** z audytu i wykluczeń Defendera.
-- **Więcej kontroli**: Malwarebytes i AdwCleaner obsługujesz sam, a KVRT i sterownik PawnIO wymagają Twojej zgody.
-- **Czytelniejszy postęp**: liczniki czasu przy Defenderze, DISM, SFC, KVRT i Oczyszczaniu dysku.
-- **Poprawki błędów**, m.in. wynik skanu KVRT pochodzi teraz z jego raportu.
+- **PawnIO tylko w razie potrzeby**: program pyta o sterownik dopiero wtedy, gdy brakuje temperatury, a po odmowie możesz wrócić do decyzji przyciskiem „Włącz”.
+- **Kwarantanna KVRT**: po wykryciach sam wybierasz, czy ją zostawić, usunąć, czy przywrócić pliki w KVRT.
+- **Licencje przy aktualizacji programów**: odnośnik do warunków przy każdej pozycji na liście.
+- **Pełniejsze ostrzeżenia** przed trybem Pełnym i Szybkim.
+- **Bezpieczniejszy odczyt temperatur**: biblioteki czujników tylko z chronionego folderu, ze sprawdzaniem sum kontrolnych.
+- **Poprawki błędów**, m.in. TRIM na SSD nie jest już wyłączany, nie da się uruchomić dwóch kopii programu, a instalator sprząta stare pliki.
 
-Pełna lista zmian: [wydanie 2.2 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.2).
+Pełna lista zmian: [wydanie 2.2.1 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.2.1).
 
 ## Spis treści
 
-- [Co nowego w wersji 2.2](#co-nowego-w-wersji-22)
+- [Co nowego w wersji 2.2.1](#co-nowego-w-wersji-221)
 - [O programie](#o-programie)
 - [Funkcje](#funkcje)
 - [Wymagania](#wymagania)
@@ -82,8 +81,8 @@ CLEANER by MAG to darmowe (do własnych potrzeb) narzędzie do porządkowania i 
 - Wbudowane skanowanie Windows Defender (z czasem, ilością odczytanych danych i szacunkiem na podstawie poprzedniego skanu)
 - **Kontrola plików systemowych (SFC) z prawdziwym paskiem postępu** i rozpoznawaniem wyniku (brak uszkodzeń / naprawiono / nie udało się naprawić)
 - **Potwierdzanie wyniku zamiast zakładania sukcesu** — tryb zasilania (krok 6) i naprawa WMI (krok 38) sprawdzają odczytem, czy zmiana naprawdę się udała
-- Opcjonalne narzędzia na żądanie: **KVRT** (Kaspersky Virus Removal Tool, po akceptacji warunków) oraz **Malwarebytes** i **AdwCleaner** (program je pobiera i otwiera, resztę robisz sam)
-- Aktualizacja zainstalowanych programów przez **winget** (Menedżer pakietów Windows) **z wyborem, co zaktualizować**, z automatyczną instalacją winget, jeśli go brakuje, z obsługą programów przenośnych i z powodem pominięcia przy każdym programie, którego nie udało się zaktualizować
+- Opcjonalne narzędzia na żądanie: **KVRT** (Kaspersky Virus Removal Tool, po akceptacji warunków, z Twoją decyzją o kwarantannie) oraz **Malwarebytes** i **AdwCleaner** (program je pobiera i otwiera, resztę robisz sam)
+- Aktualizacja zainstalowanych programów przez **winget** (Menedżer pakietów Windows) **z wyborem, co zaktualizować**, z automatyczną instalacją winget, jeśli go brakuje, z obsługą programów przenośnych, z odnośnikami do licencji i z powodem pominięcia przy każdym programie, którego nie udało się zaktualizować
 - Utwardzanie bezpieczeństwa: reguły ASR, ochrona LSA, zabezpieczenie SMB, blokada autoodtwarzania i makr Office, przywrócenie UAC, audyt persystencji i diagnostyka zdrowia systemu
 - Debloat: usuwanie zbędnych aplikacji Windows (według Twojego wyboru), wyłączanie zbędnych funkcji, procesów w tle i programów startowych
 - Strojenie sieci: DNS, DNS over HTTPS, parametry TCP oraz reset proxy
@@ -92,6 +91,7 @@ CLEANER by MAG to darmowe (do własnych potrzeb) narzędzie do porządkowania i 
 - **Dziennik diagnostyczny z konsolą silnika** — przy nieoczekiwanym końcu pracy przyczynę widać na samym końcu dziennika; zapis dziennika nie koliduje z silnikiem, a długie operacje (SFC, DISM) zostawiają w nim po jednym wierszu na minutę zamiast pasków postępu
 - Pływająca nakładka z licznikiem kroków, widoczna, gdy okno programu jest zminimalizowane lub nie ma fokusu
 - Blokada uśpienia komputera („keep-awake”) na czas długich operacji
+- Jedna kopia programu naraz — ponowne uruchomienie przywołuje otwarte okno
 - Skróty w Menu Start (aplikacja, raporty, odinstalowanie) i opcjonalny skrót na pulpicie
 - Pełne odinstalowanie z opcją przywrócenia ustawień sprzed optymalizacji
 - Okno dopasowujące się do rozdzielczości i skalowania ekranu (m.in. 1920x1080 przy 125%)
@@ -108,13 +108,17 @@ CLEANER by MAG to darmowe (do własnych potrzeb) narzędzie do porządkowania i 
 1. Z zakładki [Releases](https://github.com/dineromagiero/CLEANER-by-MAG/releases/latest) pobierz `CLEANER.by.MAG.Setup.v<wersja>.zip`, rozpakuj go i uruchom instalator.
 2. Potwierdź okno UAC, zaakceptuj [regulamin](REGULAMIN.txt) i zakończ instalację.
 3. Uruchom program ze skrótu w Menu Start. Przy pierwszym uruchomieniu zobaczysz krótkie okno powitalne; później nowości znajdziesz w „O programie” → „Co nowego”.
-4. Jeśli temperatury wymagają sterownika PawnIO, program zapyta, czy może go instalować na czas swojej pracy.
+4. Jeśli nie uda się odczytać temperatury i może pomóc sterownik PawnIO, program zapyta, czy może go instalować na czas swojej pracy.
 
-**Aktualizacja ze starszej wersji (2.1.x i wcześniejsze):** program pobiera mały plik `CLEANER.by.MAG.v<wersja>.exe`, który ściąga i sprawdza instalator, a potem go uruchamia. Przed przeniesieniem danych powstaje ich kopia zapasowa ZIP, a o usunięcie starych kopii instalator pyta osobno. Pierwsze uruchomienie pokazuje podsumowanie przeniesionych danych.
+**Aktualizacja z 2.2:** program sam wykrywa nowe wydanie, pobiera instalator i po Twojej zgodzie go uruchamia.
+
+**Aktualizacja ze starszej wersji (2.1.x i wcześniejsze):** program pobiera mały plik `CLEANER.by.MAG.v<wersja>.exe`, który ściąga i sprawdza instalator, a potem go uruchamia. Przed przeniesieniem danych powstaje ich kopia zapasowa ZIP. Pierwsze uruchomienie pokazuje podsumowanie przeniesionych danych.
+
+Po przeniesieniu danych instalator sam usuwa pliki starych wersji, także gdy wybierzesz inny folder instalacji. Kopia zapasowa ZIP zostaje.
 
 ## Jak wygląda praca z programem
 
-1. **Wybierz tryb** na ekranie startowym (karty: Pełny, Szybki, Własny, Narzędzia). Karty Pełny i Szybki pokazują na dole datę ostatniego dokończonego przebiegu. Przy pierwszym wyborze jednego z tych trybów program pyta, **które aplikacje Windows zostawić** („Wybierz, co zostawić” / „Kontynuuj z zalecanymi”). Okno przed startem w krótkiej formie ostrzega o skutkach, a pod **„Szczegóły”** ma pełną listę operacji (m.in. kasowanie dzienników zdarzeń, Kosza, `Windows.old` i kolejki wydruku). Odnośnik **„Podgląd”** pokazuje, ile miejsca zwolniłoby czyszczenie, a **„Aplikacje”** otwiera wybór aplikacji.
+1. **Wybierz tryb** na ekranie startowym (karty: Pełny, Szybki, Własny, Narzędzia). Karty Pełny i Szybki pokazują na dole datę ostatniego dokończonego przebiegu. Przy pierwszym wyborze jednego z tych trybów program pyta, **które aplikacje Windows zostawić** („Wybierz, co zostawić” / „Kontynuuj z zalecanymi”). Okno przed startem w krótkiej formie ostrzega o skutkach, a pod **„Szczegóły”** ma pełną listę operacji (m.in. kasowanie dzienników zdarzeń, Kosza, `Windows.old` i kolejki wydruku, zmianę DNS, zaostrzenie zabezpieczeń, włączenie ochrony chmurowej i wysyłania próbek w Defenderze, wyłączane funkcje Windows, np. „Drukuj do PDF”, oraz programy usuwane z autostartu, m.in. OneDrive). Odnośnik **„Podgląd”** pokazuje, ile miejsca zwolniłoby czyszczenie, a **„Aplikacje”** otwiera wybór aplikacji.
 2. **Obserwuj postęp** na stronie „Postęp”: pierścień pokazuje ogólny postęp, lista pokazuje etapy i ich stany, a licznik — „Krok k z N”. Przy długich operacjach (Defender, DISM, SFC, KVRT, Oczyszczanie dysku) pod tytułem kroku jest karta z czasem i paskiem. Zakładki „Kroki”, „Dziennik” i „Uwagi” przełączasz w każdej chwili. Operację możesz przerwać przyciskiem „Przerwij”, ale może to zostawić część ustawień w stanie pośrednim, więc zalecane jest dokończenie. Widżet temperatur działa przez cały czas.
 3. **Przeczytaj wynik**: ekran „Wszystko gotowe” lub „Zakończono z uwagami” pokazuje wykonane i pominięte operacje, elementy wymagające restartu, błędy, czas, kartę temperatur oraz kartę „Zwolniono”. Kafelki liczników (Wykonane / Pominięte / Do restartu / Błędy) są przyciskami: kliknięcie zostawia na liście i w panelu uwag tylko operacje danej kategorii (można zaznaczyć kilka, ponowne kliknięcie odznacza). Panel „Uwagi i podpowiedzi” tłumaczy, co oznacza każdy problem i co z nim zrobić — najechanie na operację z dzwonkiem przewija go do właściwej uwagi. Każde podsumowanie trafia też do strony „Historia”.
 4. **Zrestartuj komputer** przyciskiem na ekranie podsumowania, jeśli program to zaleca (czyszczenie zmieniło system albo Windows czeka na restart).
@@ -163,7 +167,7 @@ Poniższe pozycje odpowiadają krokom pokazywanym na liście postępu — częś
 13. Optymalizacja usług systemowych
 14. Timer Resolution / HPET (obniżenie latencji)
 15. Optymalizacja rejestru oraz wyłączenie skrótów i autostartu Narratora
-16. Zbędne aplikacje Windows (według wyboru w oknie „Aplikacje Windows”), aktywne godziny (8–23), procesy w tle i autostart
+16. Zbędne aplikacje Windows (według wyboru w oknie „Aplikacje Windows”), aktywne godziny (8–23), procesy w tle i autostart; tylko na dysku HDD także wyłączenie zaplanowanej optymalizacji dysków (`ScheduledDefrag`)
 17. Cache przeglądarek i aplikacji
 18. Cache Microsoft Teams
 19. Cache OneDrive
@@ -219,14 +223,14 @@ W oknie programu temperatury nie mają osobnego kroku: statystyki z całego prze
 | pomarańczowy | od 65 °C | od 60 °C |
 | czerwony | od 80 °C | od 75 °C |
 
-Brak odczytu jest szary. Kliknięcie widżetu wstrzymuje i wznawia odczyt, a w podpowiedzi widać źródło wartości oraz — gdy czegoś brakuje — przyczynę (np. brak uprawnień administratora, nieudane załadowanie biblioteki czujników, brak sterownika PawnIO, procesor wykryty bez udostępnionej temperatury, brak odczytu z karty NVIDIA).
+Brak odczytu jest szary. Kliknięcie widżetu wstrzymuje i wznawia odczyt (przycisk „Włącz” nie wstrzymuje go), a w podpowiedzi widać źródło wartości oraz — gdy czegoś brakuje — przyczynę (np. brak uprawnień administratora, nieudane załadowanie biblioteki czujników, brak sterownika PawnIO, procesor wykryty bez udostępnionej temperatury, brak odczytu z karty NVIDIA).
 
 **Skąd pochodzą odczyty** (źródła są sprawdzane po kolei, a każdy odczyt trafia przez test sensowności; wartości spoza zakresu, w tym zerowe i od 125 °C wzwyż, są odrzucane):
 
 - **karta graficzna**: NVML (biblioteka sterownika NVIDIA) → LibreHardwareMonitor (AMD / Intel) → `nvidia-smi`; zintegrowana grafika Radeon (APU) nie ma własnego czujnika, więc pokazuje temperaturę tej samej kostki co procesor,
 - **procesor**: LibreHardwareMonitor (Package / Tdie / Tctl) → strefy termiczne ACPI (wartość przybliżona).
 
-Biblioteka LibreHardwareMonitor jest pobierana raz do trwałego folderu, a proces pomocniczy działa przez cały czas pracy widżetu.
+Biblioteka LibreHardwareMonitor (przypięta wersja 0.9.6) jest pobierana raz do folderu `%ProgramData%\CLEANER by MAG\Sensors`, w którym zapisywać mogą tylko Administratorzy i SYSTEM. Sumy SHA-256 archiwum i bibliotek DLL są sprawdzane, te drugie tuż przed załadowaniem. Proces pomocniczy działa przez cały czas pracy widżetu.
 
 **Karty NVIDIA i zapasowy `nvidia-smi`.** `nvidia-smi` jest próbowany, gdy brakuje odczytu GPU, a w komputerze jest karta NVIDIA (rozpoznawana z biblioteki czujników albo z nazw kart w systemie), oraz gdy NVML się nie załadował. Dotyczy to także laptopów z przełączaniem grafiki (Intel UHD + NVIDIA, np. MX150), w których NVML bywa załadowany, ale uśpiona karta nie podaje temperatury. Po każdej nieudanej próbie odstęp rośnie (10 s → 30 s → 60 s → 120 s), a sukces wraca do 10 s, więc uśpiona karta nie jest budzona co kilka sekund. `nvidia-smi.exe` jest szukany w `System32`, `NVSMI` oraz w `System32\DriverStore\FileRepository\nv*` (sterowniki DCH; wybierany najnowszy). Komputer bez karty NVIDIA nie uruchamia `nvidia-smi`. Gdy karta NVIDIA jest w systemie, a żaden odczyt nie działa, widżet pisze **„GPU: brak odczytu z karty NVIDIA”** (to usterka odczytu, a nie komputer bez czujnika), a podpowiedź wymienia nazwę karty, powody (brak `nvml.dll`, kod `nvmlInit`, „NVML nie widzi żadnej karty”, kody błędów uchwytu i temperatury, brak `nvidia-smi`, wyjście bez liczby, odczyt z biblioteki czujników) i wskazówkę (sterownik NVIDIA, uśpiona karta w Optimusie). Ta sama informacja trafia do linii diagnostycznej w `system.txt`.
 
@@ -234,13 +238,17 @@ Biblioteka LibreHardwareMonitor jest pobierana raz do trwałego folderu, a proce
 
 Karty program rozpoznaje z **dwóch źródeł**: z listy sprzętu biblioteki LibreHardwareMonitor oraz z nazw kart graficznych podawanych przez system (`Win32_VideoController`). Drugie źródło jest potrzebne, bo biblioteka nie zawsze wymienia zintegrowaną grafikę (np. Intel UHD 620 w procesorach Core 8. generacji, takich jak i5-8250U). Nazwy klasyfikowane są jako zintegrowane, dedykowane (NVIDIA, Intel Arc A / B, Radeon RX / Pro) albo wirtualne (Microsoft Basic Display, Remote Display, Hyper-V, VMware, VirtualBox, Parsec, DisplayLink itp.), a te ostatnie są pomijane. Jedna temperatura jest pokazywana tylko wtedy, gdy jest co najmniej jedna karta zintegrowana i **żadnej** dedykowanej w żadnym ze źródeł. Komputery z kartą dedykowaną, z kartą zintegrowaną i dedykowaną naraz (laptop Intel + NVIDIA) oraz ze zintegrowaną kartą, która ma własny czujnik, pokazują CPU i GPU osobno jak dotąd. Gdy program nie zna sprzętu, niczego nie zgaduje. Starsze wpisy Historii (sprzed 2.1.5) zostają bez zmian i nadal pokazują „GPU niedostępne”. Przy jednej temperaturze odczyt jest zwykle przybliżony (strefy ACPI), a źródło widać w podpowiedzi.
 
-**Procesory AMD Ryzen i sterownik PawnIO.** Na Ryzenach LibreHardwareMonitor czyta temperaturę przez sterownik PawnIO. Gdy go w systemie nie ma, program **najpierw pyta o zgodę** (jednorazowo, decyzja jest zapisywana w `Tools\PawnIO\consent.txt` w folderze danych). Po zgodzie:
+**Procesory AMD Ryzen i sterownik PawnIO.** Na Ryzenach LibreHardwareMonitor czyta temperaturę przez sterownik PawnIO. Gdy go w systemie nie ma, program **najpierw pyta o zgodę** — ale dopiero wtedy, gdy biblioteka czujników działa, a przez kilka kolejnych odczytów (ok. 8 s) brakuje temperatury procesora lub karty graficznej (przy zintegrowanej grafice wystarcza jedna temperatura; przybliżona wartość ze stref ACPI liczy się jako odczyt). Pytanie pojawia się najwyżej raz na uruchomienie, dopóki nie podejmiesz decyzji. Decyzja jest zapisywana w `Tools\PawnIO\consent.txt` w folderze danych.
 
-- pobiera oficjalny instalator PawnIO i sprawdza jego skrót SHA256,
+Po odmowie obok brakującej wartości jest przycisk **„Włącz”** (przy braku miejsca — ikona tarczy), który otwiera to samo pytanie.
+
+Po zgodzie program:
+
+- pobiera oficjalny instalator PawnIO i sprawdza jego skrót SHA256 (także przed odinstalowaniem sterownika),
 - instaluje sterownik na czas działania programu i usuwa go po zamknięciu (także po awarii — sprząta następne uruchomienie),
 - **nie dotyka** sterownika, jeśli zainstalowałeś go sam.
 
-Bez zgody program działa, ale część temperatur może być niedostępna. Usunięcie `consent.txt` sprawia, że program zapyta ponownie, a pusty plik `Tools\PawnIO\disabled.txt` wyłącza instalowanie sterownika.
+Bez zgody program działa, ale część temperatur może być niedostępna. Usunięcie `consent.txt` sprawia, że program może zapytać ponownie, a pusty plik `Tools\PawnIO\disabled.txt` wyłącza instalowanie sterownika.
 
 **Karta „Temperatury” w podsumowaniu** to jedna cienka linia: **Temperatury  CPU X  GPU X** (przy zintegrowanej grafice: **CPU i GPU X**) — średnia z całego przebiegu, każda wartość w kolorze progu. Mała ikona „i” na końcu linii (pulsuje tylko do pierwszego najechania) podpowiada, że **po najechaniu na kartę** otwiera się duży dymek ze szczegółami: tabela z trzema kolumnami (**Najniższa, Najwyższa, Średnia**), godziny pomiarów, liczba odczytów, okres pomiarów i legenda kolorów. Dymek ma szerokość karty (legenda zawija się w razie potrzeby do dwóch linii), a w najwęższym oknie wystaje po równo z obu stron. Karta opiera się wyłącznie na pomiarach zebranych w trakcie całego przebiegu — gdy ich nie ma (np. nie udało się odczytać ani temperatury procesora, ani karty graficznej), karty nie ma wcale.
 
@@ -262,7 +270,7 @@ Po czyszczeniu program może też zaproponować skan KVRT i aktualizację progra
 
 - **Aplikacje Windows** — włączone zostają, wyłączone są usuwane. „Zapisz” zapamiętuje wybór dla trybów Pełnego i Szybkiego, „Zastosuj teraz” wykonuje go od razu (po potwierdzeniu z listą zmian), a „Przywróć zalecane” wraca do ustawień domyślnych. Brakującą włączoną aplikację program próbuje zainstalować ponownie, a gdy się nie da, otwiera jej stronę w Sklepie. Usunięcie aplikacji może oznaczać utratę jej danych.
 - **Odinstalowywanie programów** — lista z wyszukiwarką. Po potwierdzeniu otwiera się deinstalator wydawcy, a odinstalowany program sam znika z listy. Tam, gdzie nie da się go bezpiecznie uruchomić, jest przycisk „Ustawienia”.
-- **Usuwanie pobranych plików** — po potwierdzeniu kasuje narzędzia, instalatory, bibliotekę czujników i pobrane aktualizacje. Raporty, historia, ustawienia i zainstalowane programy zostają.
+- **Usuwanie pobranych plików** — po potwierdzeniu kasuje narzędzia, instalatory, bibliotekę czujników (także z dawnego folderu w `%LOCALAPPDATA%`) i pobrane aktualizacje. Raporty, historia, ustawienia i zainstalowane programy zostają.
 
 ### Podgląd, zajęte miejsce i autostart
 
@@ -291,10 +299,13 @@ Te trzy pozycje działają w oknie programu, bez udziału silnika czyszczenia. N
 - Pobrany instalator Malwarebytes i AdwCleaner są pobierane ponownie tylko wtedy, gdy na serwerze jest inna wersja pliku. Okno pobierania pokazuje postęp i prędkość.
 - **Aktualizacja programów przez winget** — sprawdza, czy Menedżer pakietów Windows (winget) jest dostępny; jeśli go brakuje (np. na edycjach LTSC), oferuje instalację nieoficjalnym sposobem — pobranie najnowszego wydania bezpośrednio z repozytorium `microsoft/winget-cli` na GitHubie. Następnie wyszukuje dostępne aktualizacje i **pokazuje je na liście do wyboru** (nazwa, ID pakietu, wersja zainstalowana → dostępna; domyślnie wszystkie zaznaczone, z przyciskami „Zaznacz wszystko” i „Odznacz wszystko”). Dopiero po kliknięciu **„Aktualizuj zaznaczone”** program aktualizuje wybrane programy po kolei, każdy osobno, a „Pomiń aktualizację” kończy krok bez ruszania czegokolwiek. Postęp pokazuje numer bieżącego programu i nazwę („k z N”, od 1; w oknie programu np. `1/5`, w nakładce `01/05`), a na końcu jest podsumowanie (zaktualizowano / nie udało się / nie wybrano; „zaktualizowano 0 z 5” oznacza liczbę ukończonych aktualizacji). Każdy program ma własny kafelek (w kolejce → pobieranie → instalowanie → gotowe) z wersją obecną i dostępną oraz paskiem pobierania, w którym procent jest odczytywany z usługi Delivery Optimization (a gdy jest niedostępna — z rozmiaru pobieranego pliku).
   - Jeśli program nie zostanie zaktualizowany, kafelek wyjaśnia dlaczego (np. program jest uruchomiony, brak pasującej aktualizacji, wymagana ręczna reinstalacja albo błąd pobierania).
+  - **Licencje**: przy każdym programie jest odnośnik do licencji (z `winget show`) albo informacja, że go brak. Kliknięcie „Aktualizuj zaznaczone” oznacza akceptację warunków zaznaczonych programów; pod przyciskiem jest też odnośnik do warunków Sklepu Microsoft. Pobranie tych informacji wydłuża czas oczekiwania na listę. Umowy źródeł winget są akceptowane już przy sprawdzaniu aktualizacji ([regulamin](REGULAMIN.txt), pkt 3.7.1 b).
   - **Programy przenośne** (np. yt-dlp, FFmpeg) zmienione poza wingetem — np. przez własną samoaktualizację — są aktualizowane po jednorazowej ponownej próbie w trybie wymuszonym; skrót instalatora jest nadal weryfikowany. Jeśli i to się nie uda, program podpowiada zamknięcie aplikacji lub ponowną instalację.
   - **Microsoft Edge WebView2 Runtime**: gdy instalator zakończy się błędem z zakresu `0x80040700`–`0x800407FF`, program czeka 20 s i ponawia próbę raz. Komunikat podaje właściwą nazwę pakietu i kod instalatora oraz radzi restart komputera.
   - Gdy winget nie znajduje żadnej aktualizacji, ekran wyniku pokazuje **„Aktualizacja programów: wszystkie aktualne”** wraz z uwagą informacyjną (nie zmienia ona podsumowania „Wszystko gotowe”).
-- **Kaspersky (KVRT)** — przed **każdym** skanem osobny ekran pokazuje, jakie dane odbiera Kaspersky i gdzie je przetwarza (UE i Rosja), z linkami do umowy i polityki prywatności. Bez akceptacji skan nie rusza. Po akceptacji program pobiera najnowszą wersję, uruchamia automatyczny skan i czyta jego raport: pokazuje, co znaleziono, albo informuje, że nie potwierdził wyniku. Skan dłuższy niż 90 minut jest przerywany. Folder `KVRT_Data` jest sprzątany (gdy blokuje go sterownik — po restarcie), chyba że na komputerze jest pełny produkt Kaspersky.
+- **Kaspersky (KVRT)** — przed **każdym** skanem osobny ekran pokazuje, jakie dane odbiera Kaspersky i gdzie je przetwarza (UE i Rosja), z linkami do umowy, polityki prywatności i aktualnych dokumentów („Dokumenty w KVRT”). Udział w KSN ma osobne pole, a „Akceptuję i skanuj” wymaga obu akceptacji. Po nich program pobiera najnowszą wersję, sprawdza podpis cyfrowy Kaspersky, uruchamia automatyczny skan i czyta jego raport: pokazuje, co znaleziono, albo informuje, że nie potwierdził wyniku. Skan dłuższy niż 90 minut jest przerywany, a otwarty już KVRT blokuje drugi przebieg.
+  - **Po wykryciach** okno pokazuje ich listę i liczbę plików w kwarantannie, z wyborem: „Zostaw” (domyślnie), „Usuń” albo „Przywróć w KVRT”. To samo okno otwiera odnośnik „Kwarantanna” na ekranie zgody.
+  - **Folder `KVRT_Data`** jest usuwany automatycznie, gdy nie ma wykryć ani plików kwarantanny. Zostaje, gdy coś wykryto, wynik nie jest potwierdzony albo są w nim pliki kwarantanny.
 
 > ⚠️ **Uwaga:** KVRT może w trakcie skanowania wykryć poważne zagrożenie i **zrestartować komputer bez pytania o zgodę**. Zapisz pracę przed uruchomieniem tej opcji.
 
@@ -333,7 +344,7 @@ Przycisk **„Zgłoś problem”** w pasku bocznym otwiera okno, w którym opisu
 
 - **zrzut ekranu okna programu** (z podglądem),
 - **własny obrazek (dodatkowo)** — do 3 obrazków (PNG, JPG, BMP, GIF, WEBP), np. zrzut innego okna albo komunikatu o błędzie; miniatury widać w oknie, a „Usuń” czyści wybór. Obrazki dodasz **przyciskiem „Dodaj”**, **przeciągając plik** na okno zgłoszenia albo **wklejając obraz ze schowka** (Ctrl+V w polu opisu, także plik skopiowany w Eksploratorze),
-- **dziennik** z ostatniego przebiegu,
+- **dziennik** z ostatniego przebiegu (może zawierać ścieżki plików oraz nazwy programów i urządzeń),
 - **podsumowanie wyniku** (dane ekranu wyniku, żeby autor mógł go odtworzyć),
 - **informacje o systemie** (wersja i kompilacja programu, wersja Windows, architektura komputera i informacja, czy program działa w emulacji, uprawnienia administratora, tryb ostatniego przebiegu oraz — gdy widżet nie widzi temperatury procesora albo karty NVIDIA — jedna linia diagnostyczna z przyczyną, a także lista kart graficznych widzianych przez system).
 
@@ -369,10 +380,14 @@ Przywracanie wygląda jak tryb Własny: strona „Postęp” pokazuje „Krok k 
 
 Program odinstalujesz też w „Aplikacje i funkcje” albo skrótem z Menu Start. Odinstalowanie usuwa zadanie „Konserwacja”, pyta o cofnięcie ustawień Czujnika pamięci oraz o usunięcie danych z `%ProgramData%\CLEANER by MAG` (domyślnie zostają). Raporty i zgłoszenia w folderze Dokumenty nie są wtedy ruszane. Programy wyłączone w „Zarządzaniu autostartem” możesz włączyć z powrotem w Menedżerze zadań.
 
+> **Uwaga:** „Przywracanie” nie wyłączy ochrony LSA z blokadą UEFI (`RunAsPPL=1`).
+
 ## Bezpieczeństwo i uwagi
 
 - Program wymaga uprawnień administratora i modyfikuje ustawienia systemowe (rejestr, usługi, DNS, harmonogram zadań, ustawienia zegara/BCD, plik stronicowania).
 - Blok utwardzania bezpieczeństwa (kroki 32–33) zmienia też ustawienia sieciowe (SMB, LLMNR/NetBIOS/WPAD) i UAC — w rzadkich przypadkach (stare drukarki lub udziały sieciowe w lokalnej sieci) może to wymagać ręcznej korekty.
+- Ochrona LSA włączona z blokadą UEFI nie zostanie wyłączona przez „Przywracanie”.
+- Zadanie `ScheduledDefrag` wyłączone przez starszą wersję nie włączy się samo po aktualizacji. Możesz użyć „Przywracanie” → „Zadania harmonogramu” (przywraca wszystkie zadania z tej grupy).
 - Przed pierwszą pełną optymalizacją tworzony jest **punkt przywracania systemu**, a stan kluczowych ustawień jest zapisywany do ewentualnego przywrócenia na stronie „Przywracanie”.
 - Tryby Pełny i Szybki **zamykają otwarte okna przeglądarki** oraz **trwale usuwają folder `Windows.old`**, jeśli istnieje — program informuje o tym przed rozpoczęciem.
 - Odczyt zdrowia dysku (SMART), podgląd przed czyszczeniem i zajęte miejsce są **tylko do odczytu** — niczego nie usuwają ani nie zmieniają w systemie. Zarządzanie autostartem wyłącza programy bez kasowania ich wpisów, więc każdą zmianę można cofnąć. Progi ostrzeżeń SMART są ustawione „na wyczucie” i mogą być jeszcze korygowane na podstawie zgłoszeń.
@@ -401,4 +416,4 @@ Program korzysta m.in. z bibliotek Qt i PySide6 na licencji GNU LGPL v3. Pełne 
 
 ## Autor
 
-Autor: **MAG** | Wersja: **2.2** (23/12/2026)
+Autor: **MAG** | Wersja: **2.2.1** (24/12/2026)
