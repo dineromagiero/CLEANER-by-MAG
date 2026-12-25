@@ -4,7 +4,7 @@ Program CLEANER by MAG (Copyright © 2026 Patryk Magiera) korzysta z oprogramowa
 
 Pełne teksty licencji są w folderze „Licencje” w folderze programu (domyślnie C:\Program Files\CLEANER by MAG\Licencje). Ten plik leży w folderze „Prawa” (C:\Program Files\CLEANER by MAG\Prawa), obok regulaminu i licencji programu. Dokładne wersje bibliotek użytych w danym wydaniu i adresy ich kodu źródłowego wypisuje plik Licencje\ZRODLA_BIBLIOTEK.txt.
 
-Stan na kompilację 2.2.1.14 (program instalowany instalatorem, folder programu z osobnymi bibliotekami).
+Stan na kompilację 2.2.1.18 (program instalowany instalatorem, folder programu z osobnymi bibliotekami).
 
 
 ========================================================================
@@ -90,7 +90,6 @@ Z programem są zainstalowane biblioteki środowiska uruchomieniowego Microsoft 
 Podczas pracy program może pobrać lub uruchomić narzędzia innych firm. Nie są one dołączone do programu ani przez niego rozpowszechniane - pobierane są bezpośrednio od ich wydawców i podlegają ich własnym licencjom i warunkom użytkowania:
   - winget / Instalator aplikacji (Microsoft),
   - Malwarebytes i AdwCleaner (Malwarebytes),
-  - Kaspersky Virus Removal Tool (Kaspersky),
   - LibreHardwareMonitor (licencja MPL 2.0) oraz sterownik PawnIO - do odczytu temperatur,
   - pakiety redystrybucyjne Microsoft Visual C++ (jeśli ich brakuje).
 Przejściowy plik „CLEANER.by.MAG.v2.2.1.exe” w wydaniu na GitHubie (mostek do instalatora) jest osobnym, niewielkim programem zbudowanym w Pythonie i PyInstallerze (Python: PSF-2.0; Tcl/Tk: licencja w stylu BSD; bootloader PyInstaller: GPL-2.0-or-later z wyjątkiem). Nie zawiera Qt ani PySide6.
