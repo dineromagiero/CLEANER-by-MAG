@@ -5,7 +5,7 @@
 <h1 align="center">CLEANER by MAG</h1>
 
 <p align="center">
-  <img alt="Wersja" src="https://img.shields.io/badge/wersja-2.2.1-blue">
+  <img alt="Wersja" src="https://img.shields.io/badge/wersja-2.3-blue">
   <img alt="Platforma" src="https://img.shields.io/badge/platforma-Windows%2010%20%2F%2011-0078D6">
   <img alt="Technologia" src="https://img.shields.io/badge/aplikacja-Python%20%2B%20Qt%20%2B%20PowerShell-lightgrey">
 </p>
@@ -15,27 +15,28 @@
 Silnik czyszczenia został w wersji 2.2 przepisany na **Pythona**. Kroków nadal jest **38**, a zmiany w ich działaniu (m.in. AdwCleaner i Malwarebytes poza czyszczeniem) są opisane niżej.
 
 <p align="center">
-  <img alt="Ekran startowy CLEANER by MAG z wyborem trybu" src="https://github.com/user-attachments/assets/f3e471a2-8e19-4c8e-a642-ccd508388ef4" width="760" />
+  <img alt="Ekran startowy CLEANER by MAG – ciemny motyw" src="https://github.com/user-attachments/assets/f21153f8-2752-4f28-b6b1-4880ff92e271" width="49%" />
+  <img alt="Ekran startowy CLEANER by MAG – jasny motyw" src="https://github.com/user-attachments/assets/fce1a09f-50c1-4d98-9a07-9c94e09a1df0" width="49%" />
 <br>
-  <em>Ekran startowy: wybór trybu czyszczenia (Windows 10).</em>
+  <em>Ekran startowy: motyw ciemny (po lewej) i jasny (po prawej), Windows 10.</em>
 </p>
 
-## Co nowego w wersji 2.2.1
+## Co nowego w wersji 2.3
 
-- **PawnIO tylko w razie potrzeby**: program pyta o sterownik dopiero wtedy, gdy brakuje temperatury, a po odmowie możesz wrócić do decyzji przyciskiem „Włącz”.
-- **Wybory przed czyszczeniem**: aktualizacje wyłącza, dzienniki zdarzeń i `Windows.old` kasuje, chmurę i próbki Defendera oraz Czujnik pamięci z „Konserwacją” włącza, a DNS zmienia tylko wtedy, gdy to zaznaczysz.
-- **Bez skanera KVRT**: skan Kaspersky został usunięty; zostają Defender, Malwarebytes i AdwCleaner.
-- **Mniej usuwania**: Sticky Notes i Microsoft To Do zostają domyślnie, a zadania zaplanowane Adobe nie są już kasowane.
-- **Licencje przy aktualizacji programów**: odnośnik do warunków przy każdej pozycji na liście.
-- **Pełniejsze ostrzeżenia** przed trybem Pełnym i Szybkim.
-- **Bezpieczniejszy odczyt temperatur**: biblioteki czujników tylko z chronionego folderu, ze sprawdzaniem sum kontrolnych.
-- **Poprawki błędów**, m.in. TRIM na SSD nie jest już wyłączany, nie da się uruchomić dwóch kopii programu, a instalator sprząta stare pliki.
+- **Jasny motyw**: w „O programie” przełączasz wygląd na jasny lub ciemny, od razu i bez ponownego uruchamiania.
+- **Nowe animacje**: „kometa” i goniące się paski, gdy postęp nie jest znany, radar przy szukaniu aktualizacji programów oraz kafelki przy zmianie aplikacji Windows.
+- **Narrator zostaje włączony**: Narratora oraz klawisze trwałe, przełączające i filtrujące program wyłącza tylko po zaznaczeniu przed startem. Jest też przycisk „Zaznacz wszystko”.
+- **Czytelniejsze okna list**: „Odinstalowywanie programów” i „Aplikacje Windows” mają ten sam rozmiar, zakładki i kafelek „Szukaj”.
+- **Bezpieczniejsze czyszczenie**: błędnie ustawiona zmienna `TEMP` (np. cały dysk) nie powoduje już kasowania danych użytkownika.
+- **Poprawiony Czujnik pamięci**: program nie włącza już przez pomyłkę czyszczenia folderu Pobrane.
+- **Regulamin 1.1**: dokładniej opisuje tryby Pełny i Szybki; trzeba go zaakceptować ponownie.
+- **Poprawki błędów**, m.in. w przywracaniu aplikacji Windows, przycisku „Przerwij” i zgłaszaniu problemów.
 
-Pełna lista zmian: [wydanie 2.2.1 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.2.1).
+Pełna lista zmian: [wydanie 2.3 na GitHubie](https://github.com/dineromagiero/CLEANER-by-MAG/releases/tag/2.3).
 
 ## Spis treści
 
-- [Co nowego w wersji 2.2.1](#co-nowego-w-wersji-221)
+- [Co nowego w wersji 2.3](#co-nowego-w-wersji-23)
 - [O programie](#o-programie)
 - [Funkcje](#funkcje)
 - [Wymagania](#wymagania)
@@ -62,6 +63,7 @@ CLEANER by MAG to darmowe (do własnych potrzeb, także w pracy i w firmie) narz
 
 - **38 kroków** czyszcząco-naprawczo-optymalizacyjnych i zabezpieczających w jednym przebiegu (pełna lista niżej)
 - Graficzny interfejs z postępem krok po kroku, pierścieniem postępu i kartami uwag
+- **Jasny i ciemny motyw**, przełączany w „O programie” w dowolnej chwili (domyślnie ciemny)
 - 3 tryby czyszczenia (Pełny / Szybki / Własny) oraz osobna strona **„Narzędzia”** podzielona na działy, z datą ostatniego dokończonego testu przy trybach Pełny i Szybki
 - **Wybór aplikacji Windows** — włączone zostają, wyłączone są usuwane przy czyszczeniu; można je później przywrócić
 - **Odinstalowywanie programów** i **usuwanie pobranych plików** z poziomu programu
@@ -109,10 +111,10 @@ CLEANER by MAG to darmowe (do własnych potrzeb, także w pracy i w firmie) narz
 
 1. Z zakładki [Releases](https://github.com/dineromagiero/CLEANER-by-MAG/releases/latest) pobierz `CLEANER.by.MAG.Setup.v<wersja>.zip`, rozpakuj go i uruchom instalator.
 2. Potwierdź okno UAC, zaakceptuj [regulamin](REGULAMIN.txt) i zakończ instalację.
-3. Uruchom program ze skrótu w Menu Start. Przy pierwszym uruchomieniu zobaczysz krótkie okno powitalne; później nowości znajdziesz w „O programie” → „Co nowego”.
+3. Uruchom program ze skrótu w Menu Start. Przy pierwszym uruchomieniu zobaczysz krótkie okno powitalne; później nowości znajdziesz w „O programie” → „Co nowego”. Okno powitalne opisuje zasady trybów Pełnego i Szybkiego i ma przycisk „Regulamin”.
 4. Jeśli nie uda się odczytać temperatury i może pomóc sterownik PawnIO, program zapyta, czy może go instalować na czas swojej pracy.
 
-**Aktualizacja z 2.2:** program sam wykrywa nowe wydanie, pobiera instalator i po Twojej zgodzie go uruchamia.
+**Aktualizacja z 2.2 i 2.2.1:** program sam wykrywa nowe wydanie, pobiera instalator i po Twojej zgodzie go uruchamia. Instalator poprosi o akceptację regulaminu 1.1.
 
 **Aktualizacja ze starszej wersji (2.1.x i wcześniejsze):** program pobiera mały plik `CLEANER.by.MAG.v<wersja>.exe`, który ściąga i sprawdza instalator, a potem go uruchamia. Przed przeniesieniem danych powstaje ich kopia zapasowa ZIP. Pierwsze uruchomienie pokazuje podsumowanie przeniesionych danych.
 
@@ -120,8 +122,8 @@ Po przeniesieniu danych instalator sam usuwa pliki starych wersji, także gdy wy
 
 ## Jak wygląda praca z programem
 
-1. **Wybierz tryb** na ekranie startowym (karty: Pełny, Szybki, Własny, Narzędzia). Karty Pełny i Szybki pokazują na dole datę ostatniego dokończonego przebiegu. Przy pierwszym wyborze jednego z tych trybów program pyta, **które aplikacje Windows zostawić** („Wybierz, co zostawić” / „Kontynuuj z zalecanymi”). Okno przed startem w krótkiej formie ostrzega o skutkach i ma sześć pól, domyślnie odznaczonych: wyłączenie automatycznych aktualizacji przeglądarek, Office i Sklepu, skasowanie dzienników zdarzeń, usunięcie `Windows.old`, ochronę chmurową i wysyłanie próbek w Defenderze, Czujnik pamięci z zadaniem „Konserwacja” oraz zmianę DNS na Cloudflare i Google. Bez zaznaczenia program tego nie robi. Pod **„Szczegóły”** jest pełna lista operacji (m.in. kasowanie Kosza i kolejki wydruku, zaostrzenie zabezpieczeń, wyłączane funkcje Windows, np. „Drukuj do PDF”, oraz programy usuwane z autostartu, m.in. OneDrive). Odnośnik **„Podgląd”** pokazuje, ile miejsca zwolniłoby czyszczenie, a **„Aplikacje”** otwiera wybór aplikacji.
-2. **Obserwuj postęp** na stronie „Postęp”: pierścień pokazuje ogólny postęp, lista pokazuje etapy i ich stany, a licznik — „Krok k z N”. Przy długich operacjach (Defender, DISM, SFC, Oczyszczanie dysku) pod tytułem kroku jest karta z czasem i paskiem. Zakładki „Kroki”, „Dziennik” i „Uwagi” przełączasz w każdej chwili. Operację możesz przerwać przyciskiem „Przerwij”, ale może to zostawić część ustawień w stanie pośrednim, więc zalecane jest dokończenie. Widżet temperatur działa przez cały czas.
+1. **Wybierz tryb** na ekranie startowym (karty: Pełny, Szybki, Własny, Narzędzia). Karty Pełny i Szybki pokazują na dole datę ostatniego dokończonego przebiegu. Przy pierwszym wyborze jednego z tych trybów program pyta, **które aplikacje Windows zostawić** („Wybierz, co zostawić” / „Kontynuuj z zalecanymi”). Okno przed startem w krótkiej formie ostrzega o skutkach i ma siedem pól, domyślnie odznaczonych: wyłączenie automatycznych aktualizacji przeglądarek, Office i Sklepu, skasowanie dzienników zdarzeń, usunięcie `Windows.old`, ochronę chmurową i wysyłanie próbek w Defenderze, Czujnik pamięci z zadaniem „Konserwacja”, zmianę DNS na Cloudflare i Google oraz wyłączenie Narratora i klawiszy trwałych, przełączających i filtrujących. Bez zaznaczenia program tego nie robi. Przycisk **„Zaznacz wszystko”** zaznacza wszystkie pola naraz (potem zmienia się w „Odznacz wszystko”), a wybór nie jest zapamiętywany na kolejne przebiegi. Pod **„Szczegóły”** jest pełna lista operacji (m.in. kasowanie Kosza i kolejki wydruku, zaostrzenie zabezpieczeń, wyłączane funkcje Windows, np. „Drukuj do PDF”, oraz programy usuwane z autostartu, m.in. OneDrive). Odnośnik **„Podgląd”** pokazuje, ile miejsca zwolniłoby czyszczenie, a **„Aplikacje”** otwiera wybór aplikacji.
+2. **Obserwuj postęp** na stronie „Postęp” (pojawia się w menu po uruchomieniu trybu, narzędzia albo przywracania): pierścień pokazuje ogólny postęp, lista pokazuje etapy i ich stany, a licznik — „Krok k z N”. Przy długich operacjach (Defender, DISM, SFC, Oczyszczanie dysku) pod tytułem kroku jest karta z czasem i paskiem. Zakładki „Kroki”, „Dziennik” i „Uwagi” przełączasz w każdej chwili. Operację możesz przerwać przyciskiem „Przerwij”, ale może to zostawić część ustawień w stanie pośrednim, więc zalecane jest dokończenie. Widżet temperatur działa przez cały czas.
 3. **Przeczytaj wynik**: ekran „Wszystko gotowe” lub „Zakończono z uwagami” pokazuje wykonane i pominięte operacje, elementy wymagające restartu, błędy, czas, kartę temperatur oraz kartę „Zwolniono”. Kafelki liczników (Wykonane / Pominięte / Do restartu / Błędy) są przyciskami: kliknięcie zostawia na liście i w panelu uwag tylko operacje danej kategorii (można zaznaczyć kilka, ponowne kliknięcie odznacza). Panel „Uwagi i podpowiedzi” tłumaczy, co oznacza każdy problem i co z nim zrobić — najechanie na operację z dzwonkiem przewija go do właściwej uwagi. Każde podsumowanie trafia też do strony „Historia”.
 4. **Zrestartuj komputer** przyciskiem na ekranie podsumowania, jeśli program to zaleca (czyszczenie zmieniło system albo Windows czeka na restart).
 
@@ -161,14 +163,14 @@ Poniższe pozycje odpowiadają krokom pokazywanym na liście postępu — częś
 5. Rozpoznanie typu dysku (HDD/SSD)
 6. Rozpoznanie urządzenia (laptop / PC) i plan zasilania (na Windows 11 z potwierdzeniem odczytem)
 7. Wyłączenie Fast Startup i dopasowanie pliku stronicowania do ilości RAM
-8. Pliki tymczasowe, Downloaded Program Files, Minidump, raporty WER, logi instalatorów, folder Prefetch (tylko HDD) oraz cache GPU we wszystkich profilach użytkowników
+8. Pliki tymczasowe, Downloaded Program Files, Minidump, raporty WER, logi instalatorów, folder Prefetch (tylko HDD) oraz cache GPU we wszystkich profilach użytkowników; jeśli zmienna `TEMP` wskazuje np. cały dysk albo folder profilu, ten folder jest pomijany
 9. Sieć i parametry TCP; DNS (Cloudflare/Google) i DNS over HTTPS tylko po zaznaczeniu przed startem
 10. Oczyszczanie dysku; dzienniki zdarzeń są kasowane tylko po zaznaczeniu przed startem
 11. Sprawdzenie dysku C: przy następnym uruchomieniu (CHKDSK)
 12. Zdrowie dysku (SMART) — odczyt stanu nośnika, tylko odczyt
 13. Optymalizacja usług systemowych
 14. Timer Resolution / HPET (obniżenie latencji)
-15. Optymalizacja rejestru oraz wyłączenie skrótów i autostartu Narratora
+15. Rejestr systemu; Narrator oraz klawisze trwałe, przełączające i filtrujące są wyłączane tylko po zaznaczeniu przed startem
 16. Zbędne aplikacje Windows (według wyboru w oknie „Aplikacje Windows”), aktywne godziny (8–23), procesy w tle i autostart; tylko na dysku HDD także wyłączenie zaplanowanej optymalizacji dysków (`ScheduledDefrag`); automatyczne aktualizacje przeglądarek, Office i Sklepu są wyłączane tylko po zaznaczeniu przed startem
 17. Cache przeglądarek i aplikacji
 18. Cache Microsoft Teams
@@ -176,7 +178,7 @@ Poniższe pozycje odpowiadają krokom pokazywanym na liście postępu — częś
 20. Cache Java / .NET oraz kolejka drukarki (Spooler)
 21. Czyszczenie starych sterowników drukarek
 22. Usuwanie przestarzałych sterowników PnP
-23. Cache Microsoft Store
+23. Cache Microsoft Store (zatrzymane przy tym usługi zależne są włączane z powrotem)
 24. Optymalizacja dostarczania aktualizacji, wyłączenie śledzenia i sugestii, blokowanie reklam i cichych instalacji, wyłączenie historii aktywności, Recall i Copilot oraz wstępne sprawdzenie plików systemowych (SFC)
 25. DISM RestoreHealth (naprawa obrazu systemu)
 26. SFC — kontrola plików systemowych
@@ -188,7 +190,7 @@ Poniższe pozycje odpowiadają krokom pokazywanym na liście postępu — częś
 32. Utwardzanie Windows Defender i reguły ASR (Attack Surface Reduction); ochrona chmurowa i wysyłanie próbek tylko po zaznaczeniu przed startem
 33. Utwardzanie systemu, kont i protokołów — ochrona LSA/poświadczeń, wyłączenie LLMNR/NetBIOS/WPAD, zabezpieczenie SMB, blokada autoodtwarzania, przywrócenie UAC do najwyższego poziomu, blokada makr Office pobranych z internetu, widoczność rozszerzeń plików
 34. Optymalizacja karty graficznej (planowanie sprzętowe, Game DVR), dysku (NTFS), sieci i USB
-35. Czujnik pamięci (Storage Sense) i cykliczne zadanie konserwacji — tylko po zaznaczeniu przed startem
+35. Czujnik pamięci (Storage Sense) i cykliczne zadanie konserwacji — tylko po zaznaczeniu przed startem; niezależnie od zaznaczenia krok wyłącza czyszczenie folderu Pobrane włączone omyłkowo przez starszą wersję
 36. Kontrola bezpieczeństwa — audyt persystencji i bezpieczeństwa (tylko raportuje, niczego nie usuwa)
 37. Diagnostyka stanu systemu (na laptopach dodatkowo raport kondycji baterii i raport uśpienia, dołączane do raportu końcowego)
 38. Finalizacja i raport — zbędne programy startowe, cache ikon/miniatur/czcionek, naprawa Eksploratora Windows, baza WMI (z testem klas WMI) oraz zapis raportu
@@ -226,6 +228,8 @@ W oknie programu temperatury nie mają osobnego kroku: statystyki z całego prze
 | czerwony | od 80 °C | od 75 °C |
 
 Brak odczytu jest szary. Kliknięcie widżetu wstrzymuje i wznawia odczyt (przycisk „Włącz” nie wstrzymuje go), a w podpowiedzi widać źródło wartości oraz — gdy czegoś brakuje — przyczynę (np. brak uprawnień administratora, nieudane załadowanie biblioteki czujników, brak sterownika PawnIO, procesor wykryty bez udostępnionej temperatury, brak odczytu z karty NVIDIA).
+
+**Maszyny wirtualne** (VMware, VirtualBox, Hyper-V, QEMU/KVM, Xen, Parallels): widżet startuje wyłączony i program nie pyta o PawnIO. Po kliknięciu możesz mimo to spróbować odczytu.
 
 **Skąd pochodzą odczyty** (źródła są sprawdzane po kolei, a każdy odczyt trafia przez test sensowności; wartości spoza zakresu, w tym zerowe i od 125 °C wzwyż, są odrzucane):
 
@@ -270,7 +274,9 @@ Po czyszczeniu program może też zaproponować aktualizację programów.
 
 ### Aplikacje Windows, programy i pobrane pliki
 
-- **Aplikacje Windows** — włączone zostają, wyłączone są usuwane. „Zapisz” zapamiętuje wybór dla trybów Pełnego i Szybkiego, „Zastosuj teraz” wykonuje go od razu (po potwierdzeniu z listą zmian), a „Przywróć zalecane” wraca do ustawień domyślnych. Brakującą włączoną aplikację program próbuje zainstalować ponownie, a gdy się nie da, otwiera jej stronę w Sklepie. Usunięcie aplikacji może oznaczać utratę jej danych.
+Okna „Aplikacje Windows” i „Odinstalowywanie programów” mają ten sam rozmiar. Przełączasz się między nimi zakładkami, a kafelek **„Szukaj”** filtruje bieżącą listę.
+
+- **Aplikacje Windows** — włączone zostają, wyłączone są usuwane. „Zapisz” zapamiętuje wybór dla trybów Pełnego i Szybkiego, „Zastosuj teraz” wykonuje go od razu (po potwierdzeniu z listą zmian), a „Przywróć zalecane” włącza wszystkie aplikacje spoza stałej listy programu (także już usunięte), a aplikacje z tej listy wyłącza. Brakującą włączoną aplikację program próbuje zainstalować ponownie, a gdy się nie da, otwiera jej stronę w Sklepie (jeśli tam jest). Usunięcie aplikacji może oznaczać utratę jej danych. „Zdjęcia (OneDrive)” są częścią OneDrive i nie ma ich w Sklepie, więc program uprzedza przed usunięciem, że może nie dać się ich przywrócić. Po nieudanej próbie pokazuje przycisk „Pobierz OneDrive”.
 - **Odinstalowywanie programów** — lista z wyszukiwarką. Po potwierdzeniu otwiera się deinstalator wydawcy, a odinstalowany program sam znika z listy. Tam, gdzie nie da się go bezpiecznie uruchomić, jest przycisk „Ustawienia”.
 - **Usuwanie pobranych plików** — po potwierdzeniu kasuje narzędzia, instalatory, bibliotekę czujników (także z dawnego folderu w `%LOCALAPPDATA%`) i pobrane aktualizacje. Raporty, historia, ustawienia i zainstalowane programy zostają.
 
@@ -299,7 +305,7 @@ Te trzy pozycje działają w oknie programu, bez udziału silnika czyszczenia. N
 - **Malwarebytes** — program pokazuje warunki licencji, pobiera instalator, sprawdza podpis cyfrowy i otwiera go. Instalację, skan i usunięcie wykonujesz sam. Zainstalowany Malwarebytes otwiera się od razu. Wersja bezpłatna/próbna jest tylko do użytku osobistego.
 - **AdwCleaner** — pobranie od Malwarebytes, sprawdzenie podpisu i otwarcie okna; umowę, skan i czyszczenie zatwierdzasz sam. W firmie wymaga płatnej licencji.
 - Pobrany instalator Malwarebytes i AdwCleaner są pobierane ponownie tylko wtedy, gdy na serwerze jest inna wersja pliku. Okno pobierania pokazuje postęp i prędkość.
-- **Aktualizacja programów przez winget** — sprawdza, czy Menedżer pakietów Windows (winget) jest dostępny; jeśli go brakuje (np. na edycjach LTSC), oferuje instalację nieoficjalnym sposobem — pobranie najnowszego wydania bezpośrednio z repozytorium `microsoft/winget-cli` na GitHubie. Następnie wyszukuje dostępne aktualizacje i **pokazuje je na liście do wyboru** (nazwa, ID pakietu, wersja zainstalowana → dostępna; domyślnie wszystkie zaznaczone, z przyciskami „Zaznacz wszystko” i „Odznacz wszystko”). Dopiero po kliknięciu **„Aktualizuj zaznaczone”** program aktualizuje wybrane programy po kolei, każdy osobno, a „Pomiń aktualizację” kończy krok bez ruszania czegokolwiek. Postęp pokazuje numer bieżącego programu i nazwę („k z N”, od 1; w oknie programu np. `1/5`, w nakładce `01/05`), a na końcu jest podsumowanie (zaktualizowano / nie udało się / nie wybrano; „zaktualizowano 0 z 5” oznacza liczbę ukończonych aktualizacji). Każdy program ma własny kafelek (w kolejce → pobieranie → instalowanie → gotowe) z wersją obecną i dostępną oraz paskiem pobierania, w którym procent jest odczytywany z usługi Delivery Optimization (a gdy jest niedostępna — z rozmiaru pobieranego pliku).
+- **Aktualizacja programów przez winget** — w czasie szukania pokazuje radar, a po odczytaniu listy tyle kropek, ile znalazł programów. Sprawdza, czy Menedżer pakietów Windows (winget) jest dostępny; jeśli go brakuje (np. na edycjach LTSC), oferuje instalację nieoficjalnym sposobem — pobranie najnowszego wydania bezpośrednio z repozytorium `microsoft/winget-cli` na GitHubie. Następnie wyszukuje dostępne aktualizacje i **pokazuje je na liście do wyboru** (nazwa, ID pakietu, wersja zainstalowana → dostępna; domyślnie wszystkie zaznaczone, z przyciskami „Zaznacz wszystko” i „Odznacz wszystko”). Dopiero po kliknięciu **„Aktualizuj zaznaczone”** program aktualizuje wybrane programy po kolei, każdy osobno, a „Pomiń aktualizację” kończy krok bez ruszania czegokolwiek. Postęp pokazuje numer bieżącego programu i nazwę („k z N”, od 1; w oknie programu np. `1/5`, w nakładce `01/05`), a na końcu jest podsumowanie (zaktualizowano / nie udało się / nie wybrano; „zaktualizowano 0 z 5” oznacza liczbę ukończonych aktualizacji). Każdy program ma własny kafelek (w kolejce → pobieranie → instalowanie → gotowe) z wersją obecną i dostępną oraz paskiem pobierania, w którym procent jest odczytywany z usługi Delivery Optimization (a gdy jest niedostępna — z rozmiaru pobieranego pliku).
   - Jeśli program nie zostanie zaktualizowany, kafelek wyjaśnia dlaczego (np. program jest uruchomiony, brak pasującej aktualizacji, wymagana ręczna reinstalacja albo błąd pobierania).
   - **Licencje**: przy każdym programie jest odnośnik do licencji (z `winget show`) albo informacja, że go brak. Kliknięcie „Aktualizuj zaznaczone” oznacza akceptację warunków zaznaczonych programów; pod przyciskiem jest też odnośnik do warunków Sklepu Microsoft. Pobranie tych informacji wydłuża czas oczekiwania na listę. Umowy źródeł winget są akceptowane już przy sprawdzaniu aktualizacji ([regulamin](REGULAMIN.txt), pkt 3.7.1 b).
   - **Programy przenośne** (np. yt-dlp, FFmpeg) zmienione poza wingetem — np. przez własną samoaktualizację — są aktualizowane po jednorazowej ponownej próbie w trybie wymuszonym; skrót instalatora jest nadal weryfikowany. Jeśli i to się nie uda, program podpowiada zamknięcie aplikacji lub ponowną instalację.
@@ -347,7 +353,7 @@ Przycisk **„Zgłoś problem”** w pasku bocznym otwiera okno, w którym opisu
 
 Pozycji, których jeszcze nie ma (np. dziennik przed pierwszym przebiegiem), nie da się wybrać. Z zaznaczonych elementów program składa **paczkę ZIP** i zapisuje ją w folderze `Dokumenty\CLEANER by MAG\Zgłoszenia`. Przyciskiem **„Wyślij do autora”** wysyłasz ją bez zakładania konta i bez logowania, opcjonalnie z kontaktem do siebie, jeśli chcesz dostać odpowiedź. Każde zgłoszenie dostaje **sześcioznakowy numer** (np. `AB12CD`), który jest w nazwie pliku ZIP, w notatce w środku i w wiadomości u autora. Zgłoszenia nie trafiają na GitHub.
 
-- **Prywatność**: zgłoszenie nie jest wysyłane automatycznie, tylko po kliknięciu „Wyślij do autora”. Przełącznik **„Ukryj nazwę użytkownika”** (domyślnie włączony) zamienia nazwy profili (także ze spacjami) na `<uzytkownik>`, nazwę komputera na `<komputer>` i ukrywa identyfikator konta (SID). Po jego wyłączeniu okno ostrzega, że nazwa zostanie w paczce, a zrzut ekranu pokazuje to, co widać w oknie. Okno zawiera informację o przetwarzaniu danych (RODO). Zgłoszenia są usuwane najpóźniej po 12 miesiącach (w razie sporu — po jego zakończeniu). Serwer przyjmujący zgłoszenia (Cloudflare) zapisuje adres IP w liczniku limitu nie dłużej niż 2 godziny, a w technicznych logach nie dłużej niż 7 dni. Pełna informacja: pkt 6.5 [regulaminu](REGULAMIN.txt). Kontakt: **cleanerbymag@proton.me**.
+- **Prywatność**: zgłoszenie nie jest wysyłane automatycznie, tylko po kliknięciu „Wyślij do autora”. Przełącznik **„Ukryj nazwę użytkownika”** (domyślnie włączony) zamienia nazwy profili (także ze spacjami) na `<uzytkownik>`, nazwę komputera na `<komputer>` i ukrywa identyfikator konta (SID). Po jego wyłączeniu okno ostrzega, że nazwa zostanie w paczce, a zrzut ekranu pokazuje to, co widać w oknie. Okno zawiera informację o przetwarzaniu danych (RODO). Zgłoszenia są usuwane najpóźniej po 12 miesiącach (w razie sporu — po jego zakończeniu). Serwer przyjmujący zgłoszenia (Cloudflare) zapisuje adres IP w liczniku limitu nie dłużej niż 2 godziny, a w technicznych logach nie dłużej niż 7 dni. Pełna informacja: pkt 6.5 [regulaminu](REGULAMIN.txt). Kontakt: **cleanerbymag@proton.me**. Raport zapisany w dołączanym dzienniku nie zawiera diagnostyki ani audytu (np. nazw kont i ścieżek plików).
 - **Własne obrazki**: program wczytuje obraz i zapisuje go od nowa, więc znikają metadane (m.in. lokalizacja GPS z EXIF) i nazwa pliku źródłowego. **Zawartość obrazka nie jest zmieniana**, więc nazwa użytkownika widoczna na zrzucie nie jest ukrywana — pod listą jest o tym ostrzeżenie. Obrazek po przygotowaniu może mieć do 3 MB (większy jest zmniejszany), plik źródłowy do 60 MB, a całość paczki mieści się w limicie wysyłki 15 MB. GIF-y animowane trafiają jako pierwsza klatka. Obrazki są w paczce jako `obraz_1.png`, `obraz_2.jpg` itd. i są wymienione w notatce. Pliki ponad limit trzech obrazków nie znikają po cichu — program pokazuje, ile pominął.
 - **Przeciąganie plików**: program działa jako administrator, a Windows nie pozwala wtedy przeciągać plików z Eksploratora do jego okna. Dlatego program odblokowuje przeciąganie tylko na czas otwartego okna „Zgłoś problem” i wyłącza je po jego zamknięciu. Wklejanie (Ctrl+V) działa zawsze, więc jest pewną drogą, gdyby przeciąganie z jakiegoś powodu nie zadziałało.
 - **Wygoda**: niewysłany opis jest zapamiętywany, więc po zamknięciu okna nie musisz pisać go od nowa. Błąd zapisu lub wysyłki kończy się komunikatem, a nie awarią programu.
@@ -375,6 +381,8 @@ Strona **„Przywracanie”** otwiera się z menu bocznego (wymaga uprawnień ad
 
 Przywracanie wygląda jak tryb Własny: strona „Postęp” pokazuje „Krok k z N” i listę wybranych elementów, pierścień dochodzi do 100%, a nakładka pokazuje licznik k/N. Ekran wyniku podaje faktyczne liczby (wykonane, pominięte, do restartu, błędy), a pozycje z błędem lub pominięte trafiają do jednej uwagi na element, z pełną listą pod przyciskiem. Elementy, których zmiana zadziała w pełni dopiero po restarcie (rejestr, usługi, funkcje opcjonalne Windows, BCD, plik stronicowania, SMB), liczą się do „Do restartu”, a program proponuje restart. Każdy etap ma limit czasu, więc przywracanie nie zawiesi się na pojedynczej operacji; pozycje, których nie udało się przywrócić w limicie, trafiają na listę z podpowiedzią, jak zrobić to ręcznie. Dziennik tej operacji otwierasz przyciskiem **„Otwórz dziennik”** na ekranie wyniku (zapisuje go też plik `cleaner_mag_revert_log.txt` w folderze TEMP).
 
+Jeśli przywracanie przy odinstalowaniu albo usuwanie raportów nie uda się w całości, program pokazuje uwagi zamiast „Gotowe” i daje czas na ich przeczytanie.
+
 Program odinstalujesz też w „Aplikacje i funkcje” albo skrótem z Menu Start. Odinstalowanie usuwa zadanie „Konserwacja”, pyta o cofnięcie ustawień Czujnika pamięci oraz o usunięcie danych z `%ProgramData%\CLEANER by MAG` (domyślnie zostają). Raporty i zgłoszenia w folderze Dokumenty nie są wtedy ruszane. Programy wyłączone w „Zarządzaniu autostartem” możesz włączyć z powrotem w Menedżerze zadań.
 
 > **Uwaga:** „Przywracanie” nie wyłączy ochrony LSA z blokadą UEFI (`RunAsPPL=1`).
@@ -383,6 +391,10 @@ Program odinstalujesz też w „Aplikacje i funkcje” albo skrótem z Menu Star
 
 - Program wymaga uprawnień administratora i modyfikuje ustawienia systemowe (rejestr, usługi, harmonogram zadań, ustawienia zegara/BCD, plik stronicowania, a po zaznaczeniu także DNS).
 - Blok utwardzania bezpieczeństwa (kroki 32–33) zmienia też ustawienia sieciowe (SMB, LLMNR/NetBIOS/WPAD) i UAC — w rzadkich przypadkach (stare drukarki lub udziały sieciowe w lokalnej sieci) może to wymagać ręcznej korekty.
+- Narrator i klawisze wyłączone przez starszą wersję nie włączą się same po aktualizacji. Użyj strony „Przywracanie”.
+- Starsza wersja mogła włączyć w Czujniku pamięci czyszczenie folderu Pobrane. Tryb Pełny lub Szybki to wyłączy; możesz też sprawdzić to w ustawieniach Windows.
+- Jeśli zmienna `TEMP` wskazuje dysk, folder profilu albo inny chroniony folder, program go nie czyści i pokazuje uwagę.
+- Kopie tworzone przed aktualizacją (raporty i zgłoszenia) są dostępne tylko dla Administratorów i SYSTEM.
 - Ochrona LSA włączona z blokadą UEFI nie zostanie wyłączona przez „Przywracanie”.
 - Zadanie `ScheduledDefrag` wyłączone przez starszą wersję nie włączy się samo po aktualizacji. Możesz użyć „Przywracanie” → „Zadania harmonogramu” (przywraca wszystkie zadania z tej grupy).
 - Przed pierwszą pełną optymalizacją tworzony jest **punkt przywracania systemu**, a stan kluczowych ustawień jest zapisywany do ewentualnego przywrócenia na stronie „Przywracanie”.
@@ -413,4 +425,4 @@ Program korzysta m.in. z bibliotek Qt i PySide6 na licencji GNU LGPL v3. Pełne 
 
 ## Autor
 
-Autor: **MAG** | Wersja: **2.2.1** (25/12/2026)
+Autor: **MAG** | Wersja: **2.3** (29/12/2026)
